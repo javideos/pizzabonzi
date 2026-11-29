@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#00531b">
+<title>Panel Bonzi</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: barra verde fija arriba, conexión a GitHub, buscador y lista de productos por categoría, barra de guardado fija abajo. */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f4; --surface: #ffffff; --surface-2: #e7f0ea; --ink: #0d2316; --ink-soft: #4a6354; --line: #cddbd2;
+  --brand: #00531b; --on-brand: #ffffff; --accent: #a5121c; --on-accent: #ffffff; --ok: #00531b; --err: #a5121c;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 860px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.bar { background: var(--brand); color: var(--on-brand); border-bottom: 5px solid var(--accent); padding-top: env(safe-area-inset-top, 0px); }
+header.bar .wrap { display: flex; align-items: center; gap: 14px; padding-block: 14px; }
+header.bar img { width: 56px; height: auto; display: block; }
+header.bar h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.1; }
+header.bar p { margin: 2px 0 0; font-size: 13px; opacity: .85; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 16px; }
+.card h2 { margin: 0 0 4px; font-size: 17px; }
+.hint { color: var(--ink-soft); font-size: 13.5px; margin: 4px 0 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.field { margin-top: 12px; min-width: 0; }
+.field > label, .lbl { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+input[type="text"], input[type="password"], input[type="search"], select, textarea { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; font-size: 16px; }
+textarea { resize: vertical; min-height: 84px; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; }
+.check input { width: 20px; height: 20px; accent-color: var(--brand); margin: 0; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 16px; font-weight: 600; min-height: 44px; }
+.btn.primary { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.btn.accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn.sm { padding: 6px 12px; min-height: 38px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+details { margin-top: 12px; }
+summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+details ol { margin: 8px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: 13.5px; }
+details li { margin-top: 4px; }
+
+#msg { margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); }
+#msg.ok { border-color: var(--ok); color: var(--ok); background: #eaf5ee; }
+#msg.err { border-color: var(--err); color: var(--err); background: #fbecee; }
+#msg.busy { color: var(--ink-soft); }
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+.toolbar input[type="search"] { flex: 1 1 200px; }
+.toolbar select { flex: 0 1 220px; }
+.stats { color: var(--ink-soft); font-size: 13.5px; margin-top: 10px; }
+
+.catname { font-family: var(--font-display); font-weight: 800; font-size: 20px; margin: 26px 0 8px; }
+ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 8px 8px; }
+.row.off { background: #f1f1f1; }
+.row.off .th, .row.off .meta { opacity: .5; }
+.th { width: 52px; height: 52px; border-radius: 10px; background: var(--surface-2); overflow: hidden; display: grid; place-items: center; color: var(--ink-soft); font-size: 11px; }
+.th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.meta b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.meta span { color: var(--ink-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--ink-soft); color: #fff; font-size: 11px; font-weight: 600; }
+.ctl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.mv { width: 36px; height: 38px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 0; }
+.sw { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px; font-size: 13px; font-weight: 600; }
+.sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.track { width: 46px; height: 26px; border-radius: 999px; background: #b7bfb9; position: relative; transition: background .15s; flex: none; }
+.track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.sw input:checked + .track { background: var(--brand); }
+.sw input:checked + .track::after { transform: translateX(20px); }
+.sw input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 2px; }
+.empty { text-align: center; color: var(--ink-soft); padding: 36px 0; }
+
+.savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgb(0 0 0 / .08); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+.savebar .wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.savebar .state { flex: 1 1 140px; font-weight: 600; }
+.savebar .state.dirty { color: var(--accent); }
+
+.overlay { position: fixed; inset: 0; z-index: 40; background: rgb(8 10 25 / .55); display: flex; align-items: flex-end; justify-content: center; }
+.dlg { background: var(--bg); width: 100%; max-width: 640px; max-height: 94vh; max-height: 94dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-left, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; }
+.dlg h2 { font-family: var(--font-display); font-weight: 800; margin: 0; font-size: 22px; }
+.photo { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.photo .th { width: 88px; height: 88px; }
+.photo .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.err-txt { color: var(--err); font-size: 13.5px; margin: 6px 0 0; }
+body.lock { overflow: hidden; }
+@media (max-width: 520px) {
+  body { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+  .savebar .state { flex-basis: 100%; }
+  .savebar .btn { flex: 1 1 0; padding-inline: 10px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 52px minmax(0, 1fr); }
+  .ctl { grid-column: 1 / -1; justify-content: space-between; }
+}
+@media (min-width: 700px) { .overlay { align-items: center; } .dlg { border-radius: 18px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <img src="img/logo.png" alt="Pizza Bonzi" width="56" height="43">
+  <div><h1>Panel de la carta</h1><p>Ocultá productos, cambiá precios y sumá fotos.</p></div>
+</div></header>
+
+<main class="wrap">
+  <section class="card" id="conn">
+    <h2>Conectar con GitHub</h2>
+    <p class="hint">Los cambios se guardan como un commit en tu repositorio y la página se actualiza sola en 1 o 2 minutos.</p>
+    <div class="grid2">
+      <div class="field" style="margin-top:0"><label for="repo">Repositorio</label><input type="text" id="repo" placeholder="usuario/nombre-del-repo" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="field" style="margin-top:0"><label for="branch">Rama</label><input type="text" id="branch" value="main" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    </div>
+    <div class="field"><label for="token">Token de GitHub</label><input type="password" id="token" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></div>
+    <label class="check"><input type="checkbox" id="remember" checked> Recordar en este dispositivo</label>
+    <div class="actions">
+      <button class="btn primary" type="button" id="connect">Conectar</button>
+      <label class="btn" for="openfile" style="cursor:pointer">Abrir productos.json sin conexión</label>
+      <input type="file" id="openfile" accept=".json,application/json" hidden>
+    </div>
+    <details>
+      <summary>¿Cómo creo el token?</summary>
+      <ol>
+        <li>En GitHub entrá a tu foto de perfil, Settings, Developer settings, Personal access tokens, Fine-grained tokens, y tocá Generate new token.</li>
+        <li>En Repository access elegí Only select repositories y marcá el repositorio de la carta.</li>
+        <li>En Permissions, Repository permissions, poné Contents en Read and write.</li>
+        <li>Generá el token, copialo y pegalo acá. Se guarda solo en este navegador.</li>
+      </ol>
+      <p class="hint">Usá este panel únicamente desde tus propios dispositivos. Quien tenga el token puede modificar el repositorio.</p>
+    </details>
+  </section>
+
+  <div id="linked" class="card" hidden>
+    <div class="actions" style="margin-top:0;justify-content:space-between">
+      <div><b id="linked-name"></b><div class="hint" id="linked-sub"></div></div>
+      <button class="btn sm" type="button" id="logout">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <div id="msg" role="status" aria-live="polite" hidden></div>
+
+  <div id="app" hidden>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Buscar producto" aria-label="Buscar producto">
+      <select id="fcat" aria-label="Filtrar por categoría"></select>
+      <button class="btn accent" type="button" id="add">Agregar producto</button>
+    </div>
+    <p class="stats" id="stats"></p>
+    <div id="list"></div>
+  </div>
+</main>
+
+<div class="savebar" id="savebar" hidden><div class="wrap">
+  <span class="state" id="state">Sin cambios</span>
+  <button class="btn" type="button" id="download">Descargar archivo</button>
+  <button class="btn primary" type="button" id="save">Guardar en GitHub</button>
+</div></div>
+
+<div class="overlay" id="ov" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <h2 id="d-title">Editar producto</h2>
+    <div class="field"><label for="e-nombre">Nombre</label><input type="text" id="e-nombre" autocomplete="off"></div>
+    <div class="field"><label for="e-cat">Categoría</label><input type="text" id="e-cat" list="cats" autocomplete="off"><datalist id="cats"></datalist><p class="hint">Elegí una existente o escribí una nueva.</p></div>
+    <div class="field"><label for="e-desc">Descripción</label><textarea id="e-desc"></textarea></div>
+    <div class="grid2">
+      <div class="field" style="margin-top:0"><label for="e-precio">Precio grande o unidad ($)</label><input type="text" id="e-precio" inputmode="numeric" autocomplete="off"></div>
+      <div class="field" style="margin-top:0"><label for="e-chica">Precio chica ($)</label><input type="text" id="e-chica" inputmode="numeric" autocomplete="off" placeholder="Vacío si no hay tamaño chica"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="e-visible"> Visible en la carta</label>
+    <label class="check"><input type="checkbox" id="e-masa"> Pide tipo de masa (al molde o a la piedra)</label>
+    <div class="field">
+      <span class="lbl">Foto</span>
+      <div class="photo">
+        <div class="th" id="e-prev">Sin foto</div>
+        <div class="btns">
+          <label class="btn sm" for="e-file" style="cursor:pointer;display:inline-flex;align-items:center">Elegir foto</label>
+          <input type="file" id="e-file" accept="image/*" hidden>
+          <button class="btn sm" type="button" id="e-nofoto">Quitar foto</button>
+        </div>
+      </div>
+      <label for="e-foto" class="hint" style="display:block;margin-top:10px">Ruta de la foto (ya subida a la carpeta img)</label>
+      <input type="text" id="e-foto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="img/nombre.jpg">
+    </div>
+    <div class="field">
+      <label for="e-sab">Sabores a elección</label>
+      <textarea id="e-sab" placeholder="Un sabor por línea. Opcional: Nombre | img/foto.jpg"></textarea>
+      <label class="check"><input type="checkbox" id="e-doc"> Es una docena (el cliente elige exactamente 12)</label>
+    </div>
+    <p class="err-txt" id="e-err" hidden></p>
+    <div class="actions">
+      <button class="btn primary" type="button" id="e-ok">Aplicar</button>
+      <button class="btn" type="button" id="e-cancel">Cancelar</button>
+      <button class="btn" type="button" id="e-del" style="margin-left:auto;color:var(--err)">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => "$" + Number(n).toLocaleString("es-AR");
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const toB64 = str => { let s = ""; new TextEncoder().encode(str).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+const today = () => new Date().toLocaleDateString("sv-SE");
+
+let cfg = { repo: "", branch: "main", token: "" };
+let data = null, orig = "", sha = null, connected = false, pending = {}, q = "", fcat = "", editing = null, isNew = false, delArmed = false;
+
+/* ===== Mensajes ===== */
+function msg(text, kind) { const m = $("#msg"); m.textContent = text; m.className = kind || ""; m.hidden = !text; }
+
+/* ===== Configuración guardada en este navegador ===== */
+try { const c = JSON.parse(localStorage.getItem("bonzi-admin") || "null"); if (c) cfg = Object.assign(cfg, c); } catch (e) {}
+$("#repo").value = cfg.repo; $("#branch").value = cfg.branch || "main"; $("#token").value = cfg.token;
+function storeCfg() { try { if ($("#remember").checked) localStorage.setItem("bonzi-admin", JSON.stringify(cfg)); else localStorage.removeItem("bonzi-admin"); } catch (e) {} }
+
+/* ===== API de GitHub ===== */
+async function gh(path, opts = {}) {
+  const r = await fetch("https://api.github.com" + path, Object.assign({}, opts, { headers: Object.assign({ "Accept": "application/vnd.github+json", "Authorization": "Bearer " + cfg.token, "X-GitHub-Api-Version": "2022-11-28" }, opts.body ? { "Content-Type": "application/json" } : {}) }));
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = new Error((j && j.message) || ("Error " + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+function explain(e) {
+  if (e.status === 401) return "GitHub no aceptó el token. Revisá que esté bien copiado y que no haya vencido.";
+  if (e.status === 403) return "El token no tiene permiso sobre este repositorio. Necesita Contents en lectura y escritura.";
+  if (e.status === 404) return "No encontré productos.json en ese repositorio y rama. Revisá el nombre, la rama y que el token tenga acceso al repositorio.";
+  if (e.status === 409 || e.status === 422) return "El archivo cambió en GitHub mientras editabas. Recargá el panel y repetí el cambio.";
+  return "No se pudo completar la operación. Revisá tu conexión e intentá de nuevo.";
+}
+
+function setData(obj, newSha) {
+  if (!obj || !Array.isArray(obj.productos)) throw new Error("formato");
+  data = obj; sha = newSha || null; orig = JSON.stringify(data); pending = {};
+  $("#app").hidden = false; $("#savebar").hidden = false; render();
+}
+
+async function connect() {
+  cfg.repo = $("#repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/+$/, "");
+  cfg.branch = $("#branch").value.trim() || "main"; cfg.token = $("#token").value.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)) return msg("Escribí el repositorio como usuario/nombre.", "err");
+  if (!cfg.token) return msg("Pegá tu token de GitHub.", "err");
+  msg("Conectando…", "busy"); $("#connect").disabled = true;
+  try {
+    const f = await gh("/repos/" + cfg.repo + "/contents/productos.json?ref=" + encodeURIComponent(cfg.branch));
+    setData(JSON.parse(fromB64(f.content)), f.sha);
+    connected = true; storeCfg();
+    $("#conn").hidden = true; $("#linked").hidden = false;
+    $("#linked-name").textContent = cfg.repo; $("#linked-sub").textContent = "Rama " + cfg.branch;
+    msg("Conectado. Ya podés editar la carta.", "ok");
+  } catch (e) { msg(e.status ? explain(e) : "No se pudo leer productos.json. Revisá que el archivo tenga el formato correcto.", "err"); }
+  $("#connect").disabled = false; render();
+}
+$("#connect").onclick = connect;
+$("#logout").onclick = () => {
+  try { localStorage.removeItem("bonzi-admin"); } catch (e) {}
+  cfg.token = ""; $("#token").value = ""; connected = false; data = null; pending = {};
+  $("#app").hidden = true; $("#savebar").hidden = true; $("#linked").hidden = true; $("#conn").hidden = false; msg("Sesión cerrada.", "ok");
+};
+$("#openfile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { setData(JSON.parse(await f.text()), null); connected = false; msg("Archivo abierto. Descargá el productos.json cuando termines y subilo a GitHub.", "ok"); }
+  catch (err) { msg("Ese archivo no tiene el formato de productos.json.", "err"); }
+  e.target.value = "";
+};
+
+/* ===== Guardado ===== */
+function referenced() {
+  const s = new Set();
+  data.productos.forEach(p => { if (p.foto) s.add(p.foto); (p.sabores || []).forEach(x => x.foto && s.add(x.foto)); });
+  return s;
+}
+function dirty() { return !!data && (JSON.stringify(data) !== orig || Object.keys(pending).length > 0); }
+async function save() {
+  if (!connected || !dirty()) return;
+  msg("Guardando…", "busy"); $("#save").disabled = true;
+  try {
+    const ref = referenced();
+    for (const path of Object.keys(pending)) {
+      if (!ref.has(path)) { delete pending[path]; continue; }
+      let s; try { s = (await gh("/repos/" + cfg.repo + "/contents/" + encPath(path) + "?ref=" + encodeURIComponent(cfg.branch))).sha; } catch (e) { if (e.status !== 404) throw e; }
+      await gh("/repos/" + cfg.repo + "/contents/" + encPath(path), { method: "PUT", body: JSON.stringify(Object.assign({ message: "Foto: " + path, content: pending[path].b64, branch: cfg.branch }, s ? { sha: s } : {})) });
+      delete pending[path];
+    }
+    data.actualizado = today();
+    const r = await gh("/repos/" + cfg.repo + "/contents/productos.json", { method: "PUT", body: JSON.stringify({ message: "Actualizar carta desde el panel", content: toB64(JSON.stringify(data, null, 2) + "\n"), branch: cfg.branch, sha }) });
+    sha = r.content.sha; orig = JSON.stringify(data);
+    msg("Guardado. La página se actualiza en 1 o 2 minutos.", "ok");
+  } catch (e) { msg(explain(e), "err"); }
+  $("#save").disabled = false; render();
+}
+$("#save").onclick = save;
+function saveFile(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+$("#download").onclick = async () => {
+  if (!data) return;
+  data.actualizado = today();
+  saveFile("productos.json", new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }));
+  const ref = referenced();
+  for (const path of Object.keys(pending)) {
+    if (!ref.has(path)) continue;
+    await new Promise(r => setTimeout(r, 400));
+    const bin = atob(pending[path].b64); const u8 = Uint8Array.from(bin, c => c.charCodeAt(0));
+    saveFile(path.split("/").pop(), new Blob([u8], { type: "image/jpeg" }));
+  }
+  msg("Descargado. Subí productos.json a la raíz del repositorio y las fotos a la carpeta img.", "ok");
+};
+window.addEventListener("beforeunload", e => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ===== Lista ===== */
+const imgSrc = p => (pending[p] ? pending[p].url : p);
+function cats() { const c = []; data.productos.forEach(p => { if (!c.includes(p.cat)) c.push(p.cat); }); return c; }
+function render() {
+  if (!data) return;
+  const cs = cats();
+  const sel = $("#fcat"); const prev = fcat;
+  sel.innerHTML = '<option value="">Todas las categorías</option>' + cs.map(c => '<option value="' + esc(c) + '"' + (c === prev ? " selected" : "") + ">" + esc(c) + "</option>").join("");
+  if (prev && !cs.includes(prev)) fcat = "";
+  $("#cats").innerHTML = cs.map(c => '<option value="' + esc(c) + '">').join("");
+  const hidden = data.productos.filter(p => p.visible === false).length;
+  $("#stats").textContent = data.productos.length + " productos · " + hidden + " oculto" + (hidden === 1 ? "" : "s");
+  const term = q.trim().toLowerCase();
+  const match = p => (!fcat || p.cat === fcat) && (!term || (p.nombre + " " + p.desc + " " + p.cat).toLowerCase().includes(term));
+  let html = "", shown = 0;
+  cs.forEach(c => {
+    const items = data.productos.filter(p => p.cat === c && match(p));
+    if (!items.length) return;
+    shown += items.length;
+    html += '<h2 class="catname">' + esc(c) + '</h2><ul class="list">' + items.map(p => {
+      const off = p.visible === false;
+      const price = fmt(p.precio) + (p.precioChica ? " · chica " + fmt(p.precioChica) : "");
+      return '<li class="row' + (off ? " off" : "") + '" data-id="' + esc(p.id) + '"><div class="th">' + (p.foto ? '<img src="' + esc(imgSrc(p.foto)) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'Sin foto\'">' : "Sin foto") + '</div><div class="meta"><b>' + esc(p.nombre) + (off ? '<span class="tag">Oculto</span>' : "") + "</b><span>" + price + '</span></div><div class="ctl"><button class="mv" type="button" data-act="up" aria-label="Subir ' + esc(p.nombre) + '">▲</button><button class="mv" type="button" data-act="down" aria-label="Bajar ' + esc(p.nombre) + '">▼</button><button class="btn sm" type="button" data-act="edit">Editar</button><label class="sw"><input type="checkbox" role="switch" data-act="vis"' + (off ? "" : " checked") + '><span class="track"></span><span>Visible</span></label></div></li>';
+    }).join("") + "</ul>";
+  });
+  $("#list").innerHTML = html || '<p class="empty">No hay productos que coincidan con la búsqueda.</p>';
+  const d = dirty(); const st = $("#state");
+  st.textContent = d ? "Hay cambios sin guardar" : "Sin cambios"; st.className = "state" + (d ? " dirty" : "");
+  $("#save").disabled = !connected || !d;
+  $("#save").title = connected ? "" : "Conectate a GitHub para guardar desde acá";
+}
+$("#q").oninput = e => { q = e.target.value; render(); };
+$("#fcat").onchange = e => { fcat = e.target.value; render(); };
+$("#list").onchange = e => {
+  const t = e.target; if (t.dataset.act !== "vis") return;
+  const p = data.productos.find(x => x.id === t.closest(".row").dataset.id); if (!p) return;
+  p.visible = t.checked; render();
+};
+$("#list").onclick = e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const id = b.closest(".row").dataset.id, arr = data.productos, i = arr.findIndex(x => x.id === id);
+  if (b.dataset.act === "edit") return openEdit(id);
+  const step = b.dataset.act === "up" ? -1 : 1;
+  for (let j = i + step; j >= 0 && j < arr.length; j += step) { if (arr[j].cat === arr[i].cat) { [arr[i], arr[j]] = [arr[j], arr[i]]; break; } }
+  render();
+};
+
+/* ===== Edición de un producto ===== */
+function openEdit(id) {
+  isNew = !id; delArmed = false;
+  editing = id ? JSON.parse(JSON.stringify(data.productos.find(x => x.id === id))) : { id: "", cat: fcat || cats()[0] || "", nombre: "", desc: "", precio: 0, visible: true, foto: "" };
+  $("#d-title").textContent = isNew ? "Agregar producto" : "Editar producto";
+  $("#e-nombre").value = editing.nombre; $("#e-cat").value = editing.cat; $("#e-desc").value = editing.desc || "";
+  $("#e-precio").value = editing.precio || ""; $("#e-chica").value = editing.precioChica || "";
+  $("#e-visible").checked = editing.visible !== false; $("#e-masa").checked = !!editing.masa;
+  $("#e-foto").value = editing.foto || ""; prev();
+  $("#e-sab").value = (editing.sabores || []).map(s => s.foto ? s.n + " | " + s.foto : s.n).join("\n");
+  $("#e-doc").checked = !!editing.docena;
+  $("#e-err").hidden = true; $("#e-del").hidden = isNew; $("#e-del").textContent = "Eliminar";
+  $("#ov").hidden = false; document.body.classList.add("lock"); $("#e-nombre").focus();
+}
+function prev() {
+  const f = $("#e-foto").value.trim(), box = $("#e-prev");
+  if (f) { box.innerHTML = '<img alt="" src="' + esc(imgSrc(f)) + '">'; box.firstChild.onerror = () => { box.textContent = "No se encuentra"; }; } else box.textContent = "Sin foto";
+}
+$("#e-foto").oninput = prev;
+$("#e-nofoto").onclick = () => { $("#e-foto").value = ""; prev(); };
+function closeEdit() { $("#ov").hidden = true; document.body.classList.remove("lock"); editing = null; }
+$("#e-cancel").onclick = closeEdit;
+$("#ov").addEventListener("click", e => { if (e.target === $("#ov")) closeEdit(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#ov").hidden) closeEdit(); });
+
+async function resizeImg(file) {
+  const bmp = await createImageBitmap(file), w = Math.min(480, bmp.width), h = Math.round(bmp.height * w / bmp.width);
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(bmp, 0, 0, w, h);
+  const url = c.toDataURL("image/jpeg", 0.82); return { url, b64: url.split(",")[1] };
+}
+$("#e-file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const im = await resizeImg(f);
+    let path = "img/" + (slug($("#e-nombre").value) || "producto") + ".jpg";
+    if (data.productos.some(p => p.id !== editing.id && p.foto === path)) path = path.replace(".jpg", "-" + Date.now().toString(36) + ".jpg");
+    pending[path] = im; $("#e-foto").value = path; prev();
+  } catch (err) { const m = $("#e-err"); m.textContent = "No pude leer esa imagen. Probá con otra foto."; m.hidden = false; }
+  e.target.value = "";
+};
+$("#add").onclick = () => openEdit(null);
+$("#e-del").onclick = () => {
+  if (!delArmed) { delArmed = true; $("#e-del").textContent = "Tocá de nuevo para eliminar"; return; }
+  data.productos = data.productos.filter(x => x.id !== editing.id); closeEdit(); render();
+};
+const num = s => { const d = String(s).replace(/\D/g, ""); return d ? parseInt(d, 10) : 0; };
+$("#e-ok").onclick = () => {
+  const err = t => { const m = $("#e-err"); m.textContent = t; m.hidden = false; };
+  const nombre = $("#e-nombre").value.trim(), cat = $("#e-cat").value.trim(), precio = num($("#e-precio").value), chica = num($("#e-chica").value);
+  if (!nombre) return err("Escribí el nombre del producto.");
+  if (!cat) return err("Elegí o escribí una categoría.");
+  if (!precio) return err("Escribí el precio.");
+  const p = editing;
+  p.nombre = nombre; p.cat = cat; p.desc = $("#e-desc").value.trim(); p.precio = precio;
+  if (chica) p.precioChica = chica; else delete p.precioChica;
+  p.visible = $("#e-visible").checked; p.foto = $("#e-foto").value.trim();
+  if ($("#e-masa").checked) p.masa = true; else delete p.masa;
+  const sab = $("#e-sab").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [n, f] = l.split("|").map(x => x.trim()); return f ? { n, foto: f } : { n }; });
+  if (sab.length) { p.sabores = sab; if ($("#e-doc").checked) p.docena = true; else delete p.docena; } else { delete p.sabores; delete p.docena; }
+  const arr = data.productos;
+  if (isNew) {
+    const max = arr.reduce((m, x) => Math.max(m, parseInt(String(x.id).replace(/\D/g, ""), 10) || 0), 0);
+    p.id = "p" + String(max + 1).padStart(3, "0");
+    let last = -1; arr.forEach((x, i) => { if (x.cat === cat) last = i; });
+    arr.splice(last < 0 ? arr.length : last + 1, 0, p);
+  } else {
+    const i = arr.findIndex(x => x.id === p.id), old = arr[i];
+    if (old.cat === cat) arr[i] = p;
+    else { arr.splice(i, 1); let last = -1; arr.forEach((x, k) => { if (x.cat === cat) last = k; }); arr.splice(last < 0 ? arr.length : last + 1, 0, p); }
+  }
+  closeEdit(); render();
+};
+
+/* ===== Arranque ===== */
+if (cfg.repo && cfg.token) connect();
+</script>
+</body>
+</html>

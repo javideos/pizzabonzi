@@ -1,0 +1,1130 @@
+{
+  "actualizado": "2026-11-29",
+  "productos": [
+    {
+      "id": "p001",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Muzzarella",
+      "desc": "Salsa de tomate, muzzarella, orégano y aceitunas verdes",
+      "precio": 24500,
+      "precioChica": 20000,
+      "visible": true,
+      "foto": "img/pizza-muzzarella.jpg",
+      "masa": true
+    },
+    {
+      "id": "p002",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Fugazza",
+      "desc": "Cebolla salteada en manteca, pimienta blanca, aceite de oliva, ciboulette, orégano y aceitunas negras",
+      "precio": 20000,
+      "precioChica": 17000,
+      "visible": true,
+      "foto": "img/pizza-fugazza.jpg",
+      "masa": true
+    },
+    {
+      "id": "p003",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Anchoas",
+      "desc": "Salsa de tomate, pimienta blanca, anchoas, orégano y aceitunas verdes",
+      "precio": 24500,
+      "precioChica": 20000,
+      "visible": true,
+      "foto": "img/pizza-anchoas.jpg",
+      "masa": true
+    },
+    {
+      "id": "p004",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Fugazzeta",
+      "desc": "Cebolla salteada en manteca, pimienta blanca, aceite de oliva, muzzarella, orégano, ciboulette y aceitunas negras",
+      "precio": 28000,
+      "precioChica": 22000,
+      "visible": true,
+      "foto": "img/pizza-fugazzetta.jpg",
+      "masa": true
+    },
+    {
+      "id": "p005",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Jamón",
+      "desc": "Salsa de tomate, muzzarella, jamón cocido, aceite de oliva, orégano y aceitunas verdes",
+      "precio": 32000,
+      "precioChica": 25000,
+      "visible": true,
+      "foto": "img/pizza-jamon.jpg",
+      "masa": true
+    },
+    {
+      "id": "p006",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Napolitana",
+      "desc": "Salsa de tomate, muzzarella, rodajas de tomate, ajo, sal, perejil, provolone, albahaca, orégano y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-napolitana.jpg",
+      "masa": true
+    },
+    {
+      "id": "p007",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Muzza con provolone",
+      "desc": "Salsa de tomate, muzzarella, provolone, pimienta blanca, orégano y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-muza-y-provoleta.jpg",
+      "masa": true
+    },
+    {
+      "id": "p008",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Calabresa",
+      "desc": "Salsa de tomate, muzzarella, ajo, perejil, longaniza, ají molido, provolone, orégano y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-calabresa.jpg",
+      "masa": true
+    },
+    {
+      "id": "p009",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Jamón y morrones",
+      "desc": "Salsa de tomate, muzzarella, jamón cocido, aceite de oliva, morrones, orégano y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-jamon-y-morrones.jpg",
+      "masa": true
+    },
+    {
+      "id": "p010",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Canchera",
+      "desc": "Salsa de tomate, pimienta blanca, aceite de oliva, verdeo, morrón picado, ají molido, provolone, orégano y aceitunas verdes",
+      "precio": 20000,
+      "precioChica": 17000,
+      "visible": true,
+      "foto": "img/pizza-canchera.jpg",
+      "masa": true
+    },
+    {
+      "id": "p011",
+      "cat": "Pizzas tradicionales",
+      "nombre": "Roquefort",
+      "desc": "Salsa de tomate, muzzarella, roquefort, morrones, orégano y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-roquefort.jpg",
+      "masa": true
+    },
+    {
+      "id": "p012",
+      "cat": "Pizzas especiales",
+      "nombre": "Albahaca",
+      "desc": "Rodajas de tomate, ajo, perejil, cebolla, muzzarella, albahaca, orégano y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-albahaca.jpg",
+      "masa": true
+    },
+    {
+      "id": "p013",
+      "cat": "Pizzas especiales",
+      "nombre": "Margarita",
+      "desc": "Salsa, muzzarella, tomate confitado, albahaca y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p014",
+      "cat": "Pizzas especiales",
+      "nombre": "Tocino",
+      "desc": "Cebolla, pimienta negra, muzzarella, panceta ahumada, orégano y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-tocino.jpg",
+      "masa": true
+    },
+    {
+      "id": "p015",
+      "cat": "Pizzas especiales",
+      "nombre": "Diávola",
+      "desc": "Salsa de tomate, muzzarella, salame Milán, longaniza, ají molido, provolone y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p016",
+      "cat": "Pizzas especiales",
+      "nombre": "Campesina",
+      "desc": "Salsa de tomate, muzzarella, chorizo colorado, huevo duro, orégano y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-campesina.jpg",
+      "masa": true
+    },
+    {
+      "id": "p017",
+      "cat": "Pizzas especiales",
+      "nombre": "Vesubio",
+      "desc": "Cebolla, anchoa, queso rallado, sal, pimienta, aceite de oliva, orégano y aceitunas verdes",
+      "precio": 32000,
+      "precioChica": 25000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p018",
+      "cat": "Pizzas especiales",
+      "nombre": "Longaniza",
+      "desc": "Longaniza frita con ajo, albahaca, orégano, muzzarella, salame, aceite de oliva y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-longaniza.jpg",
+      "masa": true
+    },
+    {
+      "id": "p019",
+      "cat": "Pizzas especiales",
+      "nombre": "Marino",
+      "desc": "Salsa de tomate, muzzarella, sardina, cebolla, huevos duros y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p020",
+      "cat": "Pizzas especiales",
+      "nombre": "Fragata",
+      "desc": "Salsa de tomate, sardina, cebolla, palmitos, huevos duros y aceitunas negras",
+      "precio": 44000,
+      "precioChica": 33000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p021",
+      "cat": "Pizzas especiales",
+      "nombre": "Palmitos",
+      "desc": "Salsa de tomate, muzzarella, jamón cocido, huevos duros, palmitos, morrones, salsa golf, orégano y aceitunas negras",
+      "precio": 51000,
+      "precioChica": 42000,
+      "visible": true,
+      "foto": "img/pizza-palmitos.jpg",
+      "masa": true
+    },
+    {
+      "id": "p022",
+      "cat": "Pizzas especiales",
+      "nombre": "Atún",
+      "desc": "Salsa de tomate, rodajas de tomate, atún, salsa blanca, parmesano y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p023",
+      "cat": "Pizzas especiales",
+      "nombre": "Atún 2",
+      "desc": "Salsa de tomate, muzzarella, atún, huevos duros y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p024",
+      "cat": "Pizzas especiales",
+      "nombre": "Picola",
+      "desc": "Muzzarella, pickles, matambre, mayonesa, morrón y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p025",
+      "cat": "Pizzas especiales",
+      "nombre": "Provoleta",
+      "desc": "Salsa de tomate, muzzarella, jamón cocido, provoleta, aceite de oliva, orégano y aceitunas verdes",
+      "precio": 44000,
+      "precioChica": 33000,
+      "visible": true,
+      "foto": "img/pizza-provoleta.jpg",
+      "masa": true
+    },
+    {
+      "id": "p026",
+      "cat": "Pizzas especiales",
+      "nombre": "A los 4 quesos",
+      "desc": "Salsa de tomate, muzzarella, roquefort, provoleta, provolone, cheddar, pimienta negra, orégano y aceitunas negras",
+      "precio": 51000,
+      "precioChica": 42000,
+      "visible": true,
+      "foto": "img/pizza-cuatro-quesos.jpg",
+      "masa": true
+    },
+    {
+      "id": "p027",
+      "cat": "Pizzas especiales",
+      "nombre": "Muzzarella con rúcula",
+      "desc": "Salsa de tomate, muzzarella, rúcula fresca, provolone en hebras, aceite de oliva y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-muzzarella-con-rucula.jpg",
+      "masa": true
+    },
+    {
+      "id": "p028",
+      "cat": "Pizzas especiales",
+      "nombre": "Rúcula y crudo",
+      "desc": "Salsa de tomate, muzzarella, rúcula fresca, provolone en hebras, jamón crudo, aceite de oliva y aceitunas negras",
+      "precio": 44000,
+      "precioChica": 33000,
+      "visible": true,
+      "foto": "img/pizza-rucula-y-jamon-crudo.jpg",
+      "masa": true
+    },
+    {
+      "id": "p029",
+      "cat": "Pizzas especiales",
+      "nombre": "Crocante",
+      "desc": "Mostaza, tomate confitado, anchoa, provolone, albahaca y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p030",
+      "cat": "Pizzas especiales",
+      "nombre": "Fresca",
+      "desc": "Sopressata frita, cebolla de verdeo, muzzarella, orégano, aceite de oliva y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p031",
+      "cat": "Pizzas especiales",
+      "nombre": "Lomito",
+      "desc": "Salsa, muzzarella, lomo salteado con crema y vino blanco, y aceitunas negras",
+      "precio": 44000,
+      "precioChica": 33000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p032",
+      "cat": "Pizzas especiales",
+      "nombre": "Jamón al puerro",
+      "desc": "Salsa de tomate, muzzarella, jamón picado, puerro, crema, condimentos y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p033",
+      "cat": "Pizzas especiales",
+      "nombre": "Choclo",
+      "desc": "Ricota, panceta, choclo, verdeo y muzzarella",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p034",
+      "cat": "Pizzas especiales",
+      "nombre": "Crudo y espárragos",
+      "desc": "Salsa de tomate, jamón crudo, espárragos, anchoas, cebolla, huevos duros, muzzarella y aceitunas negras",
+      "precio": 51000,
+      "precioChica": 42000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p035",
+      "cat": "Pizzas especiales",
+      "nombre": "Mirra",
+      "desc": "Salsa de tomate, jamón picado, panceta, champiñón, tomate en rodajas, alcaucil, sal, provolone, muzzarella y aceitunas verdes",
+      "precio": 44000,
+      "precioChica": 33000,
+      "visible": true,
+      "foto": "img/pizza-mirra.jpg",
+      "masa": true
+    },
+    {
+      "id": "p036",
+      "cat": "Pizzas especiales",
+      "nombre": "Meli",
+      "desc": "Muzzarella, pechuga de pollo, ají, vinagre, mayonesa, morrón y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p037",
+      "cat": "Pizzas especiales",
+      "nombre": "New York",
+      "desc": "Salsa de tomate, muzzarella, jamón cocido, huevo frito, morrón y aceitunas verdes",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/pizza-new-york.jpg",
+      "masa": true
+    },
+    {
+      "id": "p038",
+      "cat": "Pizzas especiales",
+      "nombre": "Pollo",
+      "desc": "Muzzarella, salsa portuguesa, pollo, huevo duro y aceitunas negras",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p039",
+      "cat": "Pizzas especiales",
+      "nombre": "Ají",
+      "desc": "Salsa de tomate, morrón frito, ajo, muzzarella, huevo duro, perejil y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p040",
+      "cat": "Pizzas especiales",
+      "nombre": "Carioca",
+      "desc": "Salsa de tomate, muzzarella, jamón, ananá, cereza al caramelo y aceitunas negras",
+      "precio": 51000,
+      "precioChica": 42000,
+      "visible": true,
+      "foto": "img/pizza-carioca.jpg",
+      "masa": true
+    },
+    {
+      "id": "p041",
+      "cat": "Pizzas especiales",
+      "nombre": "Popeye",
+      "desc": "Muzzarella, espinaca con salsa blanca, huevo duro y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-popeye.jpg",
+      "masa": true
+    },
+    {
+      "id": "p042",
+      "cat": "Pizzas especiales",
+      "nombre": "Verdura",
+      "desc": "Espinaca, salsa blanca, parmesano y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "foto": "img/pizza-verdura.jpg",
+      "masa": true
+    },
+    {
+      "id": "p043",
+      "cat": "Pizzas especiales",
+      "nombre": "Sopressata",
+      "desc": "Salsa de tomate, rodajas de tomate, sopressata, queso rallado, morrón, ají molido y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p044",
+      "cat": "Pizzas especiales",
+      "nombre": "Espárragos",
+      "desc": "Salsa de tomate, muzzarella, salsa blanca, espárragos, queso rallado, morrón y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p045",
+      "cat": "Pizzas especiales",
+      "nombre": "Humita",
+      "desc": "Choclo cremoso y entero, salsa portuguesa, jamón, huevo duro y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p046",
+      "cat": "Pizzas especiales",
+      "nombre": "Norteña",
+      "desc": "Muzzarella, pasta de choclo entero, parmesano, morrón y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p047",
+      "cat": "Pizzas especiales",
+      "nombre": "Roque Cala",
+      "desc": "Salsa de tomate, calabresa, muzzarella, roquefort y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p048",
+      "cat": "Pizzas especiales",
+      "nombre": "Criolla",
+      "desc": "Salsa de tomate, muzzarella, carne picada, parmesano y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p049",
+      "cat": "Pizzas especiales",
+      "nombre": "Berenjena",
+      "desc": "Salsa de tomate, muzzarella, berenjenas y aceitunas negras",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p050",
+      "cat": "Pizzas especiales",
+      "nombre": "Vienesa",
+      "desc": "Salsa de tomate, muzzarella, salchichas, cebolla, huevos duros y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p051",
+      "cat": "Pizzas especiales",
+      "nombre": "Crudo",
+      "desc": "Salsa de tomate, jamón crudo, muzzarella, hongos secos a la crema y aceitunas negras",
+      "precio": 44000,
+      "precioChica": 33000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p052",
+      "cat": "Pizzas especiales",
+      "nombre": "Olio",
+      "desc": "Salsa de tomate, ajo, aceite de oliva, provolone, orégano y aceitunas verdes",
+      "precio": 24500,
+      "precioChica": 20000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p053",
+      "cat": "Pizzas especiales",
+      "nombre": "Olio 2",
+      "desc": "Salsa de tomate, muzzarella, morrón picado, provenzal, orégano y aceitunas verdes",
+      "precio": 32000,
+      "precioChica": 25000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p090",
+      "cat": "Pizzas especiales",
+      "nombre": "Americana",
+      "desc": "Salsa de tomate, muzzarella, azul ahumado, panceta frita, aceitunas verdes y orégano",
+      "precio": 46000,
+      "precioChica": 41000,
+      "visible": true,
+      "foto": "img/pizza-americana.jpg",
+      "masa": true
+    },
+    {
+      "id": "p091",
+      "cat": "Pizzas especiales",
+      "nombre": "Genovesa",
+      "desc": "Salsa de tomate, muzzarella, morrones asados, ajíes en vinagre y anchoas, orégano y aceitunas verdes",
+      "precio": 46000,
+      "precioChica": 41000,
+      "visible": true,
+      "foto": "img/pizza-genovesa.jpg",
+      "masa": true
+    },
+    {
+      "id": "p092",
+      "cat": "Pizzas especiales",
+      "nombre": "Primavera",
+      "desc": "Salsa de tomate, muzzarella, jamón cocido, rodajas de tomate, morrones asados, huevo duro, aceitunas verdes y orégano",
+      "precio": 46000,
+      "precioChica": 41000,
+      "visible": true,
+      "foto": "img/pizza-primavera.jpg",
+      "masa": true
+    },
+    {
+      "id": "p054",
+      "cat": "Pizzas con huevo",
+      "nombre": "Muzzarella y huevo",
+      "desc": "Salsa de tomate, muzzarella, huevo picado, orégano y aceitunas verdes",
+      "precio": 32000,
+      "precioChica": 25000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p055",
+      "cat": "Pizzas con huevo",
+      "nombre": "Jamón y huevo",
+      "desc": "Salsa de tomate, muzzarella, jamón cocido, huevo picado, orégano y aceitunas verdes",
+      "precio": 38000,
+      "precioChica": 31000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p056",
+      "cat": "Pizzas con huevo",
+      "nombre": "Tomate y huevos",
+      "desc": "Salsa de tomate, muzzarella, rodajas de tomate, huevo picado, orégano y aceitunas verdes",
+      "precio": 41000,
+      "precioChica": 33000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p057",
+      "cat": "Pizzas rellenas",
+      "nombre": "Polluelo",
+      "desc": "Pollo, champiñón, cebolla, perejil, queso cremoso y muzzarella; cubierta de salsa blanca",
+      "precio": 42000,
+      "precioChica": 33000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p058",
+      "cat": "Pizzas rellenas",
+      "nombre": "Ricotero",
+      "desc": "Jamón, ricota y queso cremoso; cubierta de rodajas de tomate y queso rallado",
+      "precio": 42000,
+      "precioChica": 33000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p059",
+      "cat": "Pizzas rellenas",
+      "nombre": "Salchichón",
+      "desc": "Cebolla salteada en manteca, salchichón, huevos duros, verdeo y ricota; cubierta de tomate y cebolla",
+      "precio": 42000,
+      "precioChica": 33000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p060",
+      "cat": "Pizzas rellenas",
+      "nombre": "Fugazzeta rellena",
+      "desc": "Jamón cocido, muzzarella, cebolla, aceite de oliva, pimienta blanca y orégano",
+      "precio": 50000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/pizza-fugazzetta-rellena.jpg",
+      "masa": true
+    },
+    {
+      "id": "p061",
+      "cat": "Pizzas rellenas",
+      "nombre": "Bonzi",
+      "desc": "Jamón cocido, rodajas de tomate, pimienta blanca, muzzarella, aceite de oliva, longaniza, huevo duro, palmitos, salsa golf, provolone y orégano",
+      "precio": 58000,
+      "precioChica": 46000,
+      "visible": true,
+      "foto": "img/pizza-bonzi.jpg",
+      "masa": true
+    },
+    {
+      "id": "p062",
+      "cat": "Calzones",
+      "nombre": "Calzone de jamón y morrones",
+      "desc": "Jamón cocido, morrón, muzzarella, pimienta blanca y orégano",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/calzone-jamon-y-morrones.jpg",
+      "masa": true
+    },
+    {
+      "id": "p063",
+      "cat": "Calzones",
+      "nombre": "Calzone de espinaca",
+      "desc": "Espinaca, muzzarella, pimienta blanca, salsa blanca, jamón cocido, provolone y orégano",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/calzone-espinaca.jpg",
+      "masa": true
+    },
+    {
+      "id": "p064",
+      "cat": "Calzones",
+      "nombre": "Calzone napolitano",
+      "desc": "Jamón cocido, muzzarella, morrón, rodajas de tomate, ajo, perejil, provolone y orégano",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/calzone-napolitano.jpg",
+      "masa": true
+    },
+    {
+      "id": "p065",
+      "cat": "Calzones",
+      "nombre": "Calzone calabrés",
+      "desc": "Muzzarella, rodajas de tomate, ajo, sal, perejil, longaniza, provolone y orégano",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/calzone-calabres.jpg",
+      "masa": true
+    },
+    {
+      "id": "p066",
+      "cat": "Calzones",
+      "nombre": "Calzone roquefort",
+      "desc": "Muzzarella, roquefort, jamón cocido, morrones y orégano",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/calzone-roquefort.jpg",
+      "masa": true
+    },
+    {
+      "id": "p067",
+      "cat": "Calzones",
+      "nombre": "Calzone español",
+      "desc": "Muzzarella, panceta ahumada, chorizo colorado, rodajas de tomate, huevo, pimienta blanca y orégano",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "foto": "img/calzone-espanol.jpg",
+      "masa": true
+    },
+    {
+      "id": "p068",
+      "cat": "Calzones",
+      "nombre": "Calzone al champiñón",
+      "desc": "Muzzarella, champiñón, salsa blanca, pimienta negra, provolone, jamón cocido, morrón y orégano",
+      "precio": 47000,
+      "precioChica": 38000,
+      "visible": true,
+      "masa": true
+    },
+    {
+      "id": "p069",
+      "cat": "Fainá",
+      "nombre": "Fainá",
+      "desc": "Porción de fainá clásica",
+      "precio": 3000,
+      "visible": true,
+      "foto": "img/faina.jpg"
+    },
+    {
+      "id": "p070",
+      "cat": "Fainá",
+      "nombre": "Fuga fainá",
+      "desc": "Fainá con fugazza (cebolla)",
+      "precio": 3500,
+      "visible": true,
+      "foto": "img/fuga-faina.jpg"
+    },
+    {
+      "id": "p071",
+      "cat": "Fainá",
+      "nombre": "Fainá rellena",
+      "desc": "Fainá rellena",
+      "precio": 4000,
+      "visible": true,
+      "foto": "img/faina-rellena.jpg"
+    },
+    {
+      "id": "p072",
+      "cat": "Canastitas",
+      "nombre": "Canastita cuatro quesos",
+      "desc": "Roquefort, muzzarella, parmesano, provolone, crema de leche y pimienta",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-cuatro-quesos.jpg"
+    },
+    {
+      "id": "p073",
+      "cat": "Canastitas",
+      "nombre": "Canastita Yuyuca",
+      "desc": "Salsa portuguesa, pollo y salsa blanca",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-yuyuca.jpg"
+    },
+    {
+      "id": "p074",
+      "cat": "Canastitas",
+      "nombre": "Canastita Natucha",
+      "desc": "Salsa portuguesa, pollo y champiñón",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-natucha.jpg"
+    },
+    {
+      "id": "p075",
+      "cat": "Canastitas",
+      "nombre": "Canastita española",
+      "desc": "Muzzarella, chorizo colorado y ají en vinagre",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-espanola.jpg"
+    },
+    {
+      "id": "p076",
+      "cat": "Canastitas",
+      "nombre": "Canastita Caprese",
+      "desc": "Muzzarella, tomate en trozos, provolone, albahaca, aceite de oliva y pimienta",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-caprese.jpg"
+    },
+    {
+      "id": "p077",
+      "cat": "Canastitas",
+      "nombre": "Canastita ananá con jamón",
+      "desc": "Muzzarella, ananá en trozos y jamón",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-anana-con-jamon.jpg"
+    },
+    {
+      "id": "p078",
+      "cat": "Canastitas",
+      "nombre": "Canastita palmitos y jamón",
+      "desc": "Muzzarella, palmitos en trozos, jamón y salsa golf",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-palmitos-y-jamon.jpg"
+    },
+    {
+      "id": "p079",
+      "cat": "Canastitas",
+      "nombre": "Canastita panceta y ciruela",
+      "desc": "Panceta en trozos, ciruela, aceite de oliva y pimienta",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-panceta-y-ciruela.jpg"
+    },
+    {
+      "id": "p080",
+      "cat": "Canastitas",
+      "nombre": "Canastita norteña",
+      "desc": "Queso cremoso, pasta de choclo entero, parmesano y morrón",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/canastita-nortena.jpg"
+    },
+    {
+      "id": "p081",
+      "cat": "Canastitas",
+      "nombre": "Canastitas – la docena",
+      "desc": "12 canastitas a elección",
+      "precio": 59000,
+      "visible": true,
+      "sabores": [
+        {
+          "n": "Cuatro quesos",
+          "foto": "img/canastita-cuatro-quesos.jpg"
+        },
+        {
+          "n": "Yuyuca",
+          "foto": "img/canastita-yuyuca.jpg"
+        },
+        {
+          "n": "Natucha",
+          "foto": "img/canastita-natucha.jpg"
+        },
+        {
+          "n": "Española",
+          "foto": "img/canastita-espanola.jpg"
+        },
+        {
+          "n": "Caprese",
+          "foto": "img/canastita-caprese.jpg"
+        },
+        {
+          "n": "Ananá con jamón",
+          "foto": "img/canastita-anana-con-jamon.jpg"
+        },
+        {
+          "n": "Palmitos y jamón",
+          "foto": "img/canastita-palmitos-y-jamon.jpg"
+        },
+        {
+          "n": "Panceta y ciruela",
+          "foto": "img/canastita-panceta-y-ciruela.jpg"
+        },
+        {
+          "n": "Norteña",
+          "foto": "img/canastita-nortena.jpg"
+        }
+      ],
+      "docena": true,
+      "foto": "img/canastita-cuatro-quesos.jpg"
+    },
+    {
+      "id": "p082",
+      "cat": "Empanadas",
+      "nombre": "Empanada clásica (unidad)",
+      "desc": "Sabores: carne suave, carne a cuchillo, carne picante, roquefort con jamón, roquefort con apio y nueces, cebolla y queso, verdura, humita, pollo, jamón y queso, capresse",
+      "precio": 5000,
+      "visible": true,
+      "foto": "img/empanada-carne-suave.jpg",
+      "sabores": [
+        {
+          "n": "Carne suave",
+          "foto": "img/empanada-carne-suave.jpg"
+        },
+        {
+          "n": "Carne a cuchillo",
+          "foto": "img/empanada-carne-a-cuchillo.jpg"
+        },
+        {
+          "n": "Carne picante",
+          "foto": "img/empanada-carne-picante.jpg"
+        },
+        {
+          "n": "Roquefort con jamón",
+          "foto": "img/empanada-roquefort-con-jamon.jpg"
+        },
+        {
+          "n": "Roquefort con apio y nueces"
+        },
+        {
+          "n": "Cebolla y queso",
+          "foto": "img/empanada-cebolla-y-queso.jpg"
+        },
+        {
+          "n": "Verdura",
+          "foto": "img/empanada-verdura.jpg"
+        },
+        {
+          "n": "Humita",
+          "foto": "img/empanada-humita.jpg"
+        },
+        {
+          "n": "Pollo",
+          "foto": "img/empanada-pollo.jpg"
+        },
+        {
+          "n": "Jamón y queso",
+          "foto": "img/empanada-jamon-y-queso.jpg"
+        },
+        {
+          "n": "Capresse",
+          "foto": "img/empanada-capresse.jpg"
+        }
+      ]
+    },
+    {
+      "id": "p083",
+      "cat": "Empanadas",
+      "nombre": "Empanadas clásicas – la docena",
+      "desc": "12 empanadas a elección entre los sabores clásicos",
+      "precio": 50000,
+      "visible": true,
+      "foto": "img/empanadas-docena.jpg",
+      "sabores": [
+        {
+          "n": "Carne suave",
+          "foto": "img/empanada-carne-suave.jpg"
+        },
+        {
+          "n": "Carne a cuchillo",
+          "foto": "img/empanada-carne-a-cuchillo.jpg"
+        },
+        {
+          "n": "Carne picante",
+          "foto": "img/empanada-carne-picante.jpg"
+        },
+        {
+          "n": "Roquefort con jamón",
+          "foto": "img/empanada-roquefort-con-jamon.jpg"
+        },
+        {
+          "n": "Roquefort con apio y nueces"
+        },
+        {
+          "n": "Cebolla y queso",
+          "foto": "img/empanada-cebolla-y-queso.jpg"
+        },
+        {
+          "n": "Verdura",
+          "foto": "img/empanada-verdura.jpg"
+        },
+        {
+          "n": "Humita",
+          "foto": "img/empanada-humita.jpg"
+        },
+        {
+          "n": "Pollo",
+          "foto": "img/empanada-pollo.jpg"
+        },
+        {
+          "n": "Jamón y queso",
+          "foto": "img/empanada-jamon-y-queso.jpg"
+        },
+        {
+          "n": "Capresse",
+          "foto": "img/empanada-capresse.jpg"
+        }
+      ],
+      "docena": true
+    },
+    {
+      "id": "p084",
+      "cat": "Empanadas especiales",
+      "nombre": "Empanada especial (unidad)",
+      "desc": "Sabores: primavera, palmitos, ananá, atún, calabresa",
+      "precio": 6000,
+      "visible": true,
+      "sabores": [
+        {
+          "n": "Primavera"
+        },
+        {
+          "n": "Palmitos"
+        },
+        {
+          "n": "Ananá"
+        },
+        {
+          "n": "Atún"
+        },
+        {
+          "n": "Calabresa"
+        }
+      ]
+    },
+    {
+      "id": "p085",
+      "cat": "Empanadas especiales",
+      "nombre": "Empanadas especiales – la docena",
+      "desc": "12 empanadas a elección entre los sabores especiales",
+      "precio": 60000,
+      "visible": true,
+      "sabores": [
+        {
+          "n": "Primavera"
+        },
+        {
+          "n": "Palmitos"
+        },
+        {
+          "n": "Ananá"
+        },
+        {
+          "n": "Atún"
+        },
+        {
+          "n": "Calabresa"
+        }
+      ],
+      "docena": true
+    },
+    {
+      "id": "p086",
+      "cat": "Fatay",
+      "nombre": "Fatay de carne (unidad)",
+      "desc": "Fatay relleno de carne",
+      "precio": 6000,
+      "visible": true,
+      "foto": "img/fatay-de-carne.jpg"
+    },
+    {
+      "id": "p087",
+      "cat": "Fatay",
+      "nombre": "Fatay de carne – la docena",
+      "desc": "12 fatay de carne",
+      "precio": 60000,
+      "visible": true,
+      "foto": "img/fatay-de-carne.jpg"
+    },
+    {
+      "id": "p088",
+      "cat": "Tacos",
+      "nombre": "Taco (unidad)",
+      "desc": "Sabores: carne, pollo, verdura",
+      "precio": 6500,
+      "visible": true,
+      "foto": "img/taco-carne.jpg",
+      "sabores": [
+        {
+          "n": "Carne",
+          "foto": "img/taco-carne.jpg"
+        },
+        {
+          "n": "Pollo"
+        },
+        {
+          "n": "Verdura",
+          "foto": "img/taco-verdura.jpg"
+        }
+      ]
+    },
+    {
+      "id": "p089",
+      "cat": "Tacos",
+      "nombre": "Tacos – la docena",
+      "desc": "12 tacos a elección",
+      "precio": 65000,
+      "visible": true,
+      "foto": "img/taco-carne.jpg",
+      "sabores": [
+        {
+          "n": "Carne",
+          "foto": "img/taco-carne.jpg"
+        },
+        {
+          "n": "Pollo"
+        },
+        {
+          "n": "Verdura",
+          "foto": "img/taco-verdura.jpg"
+        }
+      ],
+      "docena": true
+    }
+  ]
+}

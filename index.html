@@ -42,12 +42,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 header.top { background: var(--navy); color: var(--on-navy); border-bottom: 6px solid var(--accent); }
-header.top .wrap { padding-block: 28px 22px; }
+header.top .wrap { padding-block: 20px 18px; }
+.hero-row { display: flex; align-items: center; gap: clamp(14px, 4vw, 28px); }
 .brand { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 9vw, 52px); line-height: 1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
 .brand span { color: var(--on-navy); }
-.logo { display: block; width: clamp(130px, 38vw, 170px); height: auto; }
-.tag { margin: 10px 0 0; color: color-mix(in srgb, var(--on-navy) 75%, transparent); max-width: 44ch; }
-.info { margin-top: 16px; display: grid; gap: 4px; font-size: 14px; color: color-mix(in srgb, var(--on-navy) 85%, transparent); }
+.logo { display: block; width: clamp(112px, 34vw, 150px); height: auto; flex: none; }
+.tag { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--on-navy) 80%, transparent); }
+.info { min-width: 0; display: grid; gap: 3px; font-size: 14px; color: color-mix(in srgb, var(--on-navy) 85%, transparent); }
 .info p { margin: 0; }
 .info a { color: var(--on-navy); text-underline-offset: 3px; }
 .badge { justify-self: start; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--on-navy) 14%, transparent); color: var(--on-navy); margin-bottom: 4px; }
@@ -134,7 +135,7 @@ nav.cats a { display: inline-flex; align-items: center; min-height: 40px; }
 .link { min-height: 40px; }
 .sheet { max-height: 92vh; max-height: 92dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 @media (max-width: 420px) {
-  header.top .wrap { padding-block: 22px 18px; }
+  header.top .wrap { padding-block: 16px 14px; }
   .sheet h2 { font-size: 22px; }
   .item { padding: 10px 12px; }
   .item h3 { font-size: 15px; }
@@ -148,24 +149,42 @@ nav.cats a { display: inline-flex; align-items: center; min-height: 40px; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero { display: block; width: 100%; max-width: 420px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; margin: 14px auto 0; background: var(--surface-2); }
 @media (max-width: 380px) { .item { grid-template-columns: 52px minmax(0, 1fr) auto; } .glyph, .thumb { width: 52px; height: 52px; } .glyph svg { width: 30px; height: 30px; } }
+
+/* ===== Carta dinámica, tamaños y sabores ===== */
+.item p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.price-col { gap: 3px; }
+.price-col .plus { margin-top: 3px; }
+.price small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); text-align: right; line-height: 1.15; }
+.choice .cprice { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.flavs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flav { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.flavs.nophoto .flav { grid-template-columns: minmax(0, 1fr) auto; }
+.flav.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.fthumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--surface-2); display: block; }
+.fname { font-weight: 500; overflow-wrap: anywhere; }
+.flav .stepper button { width: 40px; height: 40px; }
+.loading, .fail { text-align: center; color: var(--ink-soft); padding: 48px 0; }
+.fail .primary { flex: none; margin-top: 12px; padding-inline: 22px; }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <h1 class="brand"><img class="logo" src="img/logo.png" alt="Pizza Bonzi" width="340" height="261"></h1>
-    <p class="tag">Elegí lo que querés, armá tu pedido y envialo por WhatsApp.</p>
-    <div class="info">
-      <span class="badge" id="estado" hidden></span>
-      <p>Lunes a sábado · 11:30 a 15:00 y 19:00 a 23:30</p>
-      <p>Envío sin cargo · propina mínima sugerida $1.000</p>
-      <p><a href="https://www.google.com/maps/search/?api=1&query=Jos%C3%A9%20Alico%201379%2C%20Aldobonzi" target="_blank" rel="noopener">José Alico 1379, Aldobonzi</a></p>
+    <div class="hero-row">
+      <h1 class="brand"><img class="logo" src="img/logo.png" alt="Pizza Bonzi" width="340" height="261"></h1>
+      <div class="info">
+        <span class="badge" id="estado" hidden></span>
+        <p>Lunes a sábado</p>
+        <p>11:30 a 15:00 y 19:00 a 23:30</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Jos%C3%A9%20Alico%201379%2C%20Aldobonzi" target="_blank" rel="noopener">José Alico 1379, Aldobonzi</a></p>
+      </div>
     </div>
+    <p class="tag">Elegí lo que querés, armá tu pedido y envialo por WhatsApp.<br>Envío sin cargo · propina mínima sugerida $1.000</p>
   </div>
 </header>
 <nav class="cats" aria-label="Categorías"><div class="wrap" id="catnav"></div></nav>
-<main><div class="wrap" id="menu"></div></main>
+<main><div class="wrap" id="menu"><p class="loading">Cargando la carta…</p></div></main>
 
 <div class="cartbar" id="cartbar" hidden>
   <button class="cartbtn" id="opencart" type="button"><div><b class="n" id="cn">0</b>Ver mi pedido</div><span id="ct">$0</span></button>
@@ -175,6 +194,10 @@ nav.cats a { display: inline-flex; align-items: center; min-height: 40px; }
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="p-name">
     <div class="sheet-head"><div><h2 id="p-name"></h2><p class="desc" id="p-desc"></p></div><button class="close" type="button" data-close aria-label="Cerrar">✕</button></div>
     <img class="hero" id="p-img" alt="" hidden>
+    <fieldset id="p-size" hidden>
+      <legend>Tamaño <span class="req">Obligatorio</span></legend>
+      <div class="choices" id="p-size-choices"></div>
+    </fieldset>
     <fieldset id="p-masa" hidden>
       <legend>Tipo de masa <span class="req">Obligatorio</span></legend>
       <div class="choices">
@@ -183,9 +206,14 @@ nav.cats a { display: inline-flex; align-items: center; min-height: 40px; }
       </div>
       <p class="err" id="p-err" hidden>Elegí un tipo de masa para continuar.</p>
     </fieldset>
+    <fieldset id="p-flav" hidden>
+      <legend><span id="p-flav-title">Elegí los sabores</span> <span class="count" id="p-flav-count"></span></legend>
+      <ul class="flavs" id="p-flav-list"></ul>
+      <p class="err" id="p-flav-err" hidden></p>
+    </fieldset>
     <div class="field"><label class="lbl" for="p-obs">Observaciones <span class="count" id="p-count">0 / 150</span></label><textarea id="p-obs" maxlength="150" placeholder="Ej.: sin aceitunas, bien cocida…"></textarea></div>
     <div class="row">
-      <div class="stepper"><button type="button" id="p-minus" aria-label="Quitar uno">−</button><output id="p-qty">1</output><button type="button" id="p-plus" aria-label="Agregar uno">+</button></div>
+      <div class="stepper" id="p-stepper"><button type="button" id="p-minus" aria-label="Quitar uno">−</button><output id="p-qty">1</output><button type="button" id="p-plus" aria-label="Agregar uno">+</button></div>
       <button class="primary" type="button" id="p-add"></button>
     </div>
   </div>
@@ -225,70 +253,57 @@ var CONFIG = {
   pagos: ["Efectivo", "Transferencia"]
 };
 
-/* ===== Menú copiado de pedix.app/pizzabonzi ===== */
-var MENU = [
-  { id: "pizzas", name: "Pizzas", glyph: "pizza", items: [
-    { id: "p1", img: "img/pizza-calabresa.jpg", name: "Pizza calabresa", desc: "Muzzarella, longaniza calabresa y aceitunas.", price: 26500, masa: true },
-    { id: "p2", img: "img/pizza-jamon-y-morrones.jpg", name: "Pizza jamón y morrones", desc: "Muzzarella, jamón cocido y morrones asados.", price: 26500, masa: true },
-    { id: "p3", img: "img/pizza-napolitana.jpg", name: "Pizza napolitana", desc: "Muzzarella, rodajas de tomate fresco, ajo y aceite de oliva.", price: 26500, masa: true },
-    { id: "p4", img: "img/pizza-muzzarella.jpg", name: "Pizza muzzarella", desc: "Salsa de tomate, muzzarella y aceitunas. La clásica de toda pizzería.", price: 22000, masa: true },
-    { id: "p5", img: "img/pizza-fugazzetta-rellena.jpg", name: "Pizza fugazzetta rellena", desc: "Doble masa rellena con muzzarella y cubierta con cebolla.", price: 32000, masa: true },
-    { id: "p6", img: "img/pizza-fugazzetta.jpg", name: "Pizza fugazzetta", desc: "Muzzarella y abundante cebolla con orégano y aceite de oliva.", price: 19000, masa: true },
-    { id: "p7", img: "img/pizza-jamon.jpg", name: "Pizza Jamón", desc: "", price: 21000, masa: true },
-    { id: "p8", img: "img/pizza-tocino.jpg", name: "Pizza Tocino", desc: "", price: 26500, masa: true },
-    { id: "p9", img: "img/pizza-rucula-y-jamon-crudo.jpg", name: "Pizza Rúcula y Jamón Crudo", desc: "", price: 28900, masa: true },
-    { id: "p10", img: "img/pizza-muza-y-provoleta.jpg", name: "Pizza Muzza y Provoleta", desc: "", price: 26500, masa: true }
-  ]},
-  { id: "empanadas", name: "Empanadas", glyph: "empanada", items: [
-    { id: "e1", img: "img/empanada-carne-picante.jpg", name: "Empanada de carne picante", desc: "Carne picada con morrón, comino y ají molido.", price: 4300 },
-    { id: "e2", img: "img/empanada-carne-suave.jpg", name: "Empanada de carne suave", desc: "Carne cortada a cuchillo con cebolla y especias. Al horno.", price: 4300 },
-    { id: "e3", img: "img/empanada-pollo.jpg", name: "Empanada de pollo", desc: "Pollo desmenuzado con cebolla y morrón.", price: 4300 },
-    { id: "e4", img: "img/empanada-humita.jpg", name: "Empanada de humita", desc: "Choclo cremoso con queso y especias.", price: 4300 },
-    { id: "e5", img: "img/empanada-jamon-y-queso.jpg", name: "Empanada de jamón y queso", desc: "Clásica de jamón cocido y muzzarella.", price: 4300 },
-    { id: "e6", img: "img/empanada-cebolla-y-queso.jpg", name: "Empanada de cebolla y queso", desc: "", price: 4300 },
-    { id: "e7", img: "img/empanada-capresse.jpg", name: "Empanada Capresse", desc: "", price: 4300 },
-    { id: "e8", img: "img/empanada-carne-a-cuchillo.jpg", name: "Empanada de carne a cuchillo", desc: "", price: 4300 },
-    { id: "e9", img: "img/empanada-verdura.jpg", name: "Empanada de verdura", desc: "", price: 4300 },
-    { id: "e10", img: "img/empanada-roquefort-ahumado.jpg", name: "Empanada de Roquefort Ahumado", desc: "", price: 4300 },
-    { id: "e11", img: "img/empanada-roquefort-con-jamon.jpg", name: "Empanada de Roquefort con Jamón", desc: "", price: 4300 }
-  ]},
-  { id: "calzones", name: "Calzones", glyph: "calzone", items: [
-    { id: "c1", name: "Stromboli", desc: "Calzone enrollado con salame, muzzarella y morrones.", price: 32000 },
-    { id: "c2", name: "Calzone caprese", desc: "Relleno de muzzarella, tomate y albahaca.", price: 32000, masa: true },
-    { id: "c3", name: "Calzone jamón y queso", desc: "Masa de pizza rellena con muzzarella y jamón cocido.", price: 32000, masa: true }
-  ]}
-];
-
 var GLYPHS = {
   pizza: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 10c9-5 19-5 28 0L20 35z"/><circle cx="16" cy="15" r="2" fill="currentColor"/><circle cx="24" cy="15.5" r="2" fill="currentColor"/><circle cx="20" cy="24" r="2" fill="currentColor"/></svg>',
   empanada: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 27a15 15 0 0 1 30 0z"/><path d="M9 27v-1M14 27v-1M19 27v-1M24 27v-1M29 27v-1"/></svg>',
-  calzone: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 29c0-12 8-19 15-19s15 7 15 19z"/><path d="M13 21c3-4 11-4 14 0"/></svg>'
+  calzone: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 29c0-12 8-19 15-19s15 7 15 19z"/><path d="M13 21c3-4 11-4 14 0"/></svg>',
+  plato: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="7"/></svg>'
 };
+function glyphFor(cat) { return /^pizza/i.test(cat) ? "pizza" : /calzon/i.test(cat) ? "calzone" : /empanada|fatay/i.test(cat) ? "empanada" : "plato"; }
+function slug(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
 var $ = function (s) { return document.querySelector(s); };
 var fmt = function (n) { return "$" + n.toLocaleString("es-AR"); };
 var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-var byId = {};
-MENU.forEach(function (c) { c.items.forEach(function (i) { i.cat = c; byId[i.id] = i; }); });
+var byId = {}, CATS = [], cart = [];
+function persist() { try { localStorage.setItem("bonzi-cart-v2", JSON.stringify(cart)); } catch (e) {} }
+function unitPrice(p, size) { return size === "c" && p.precioChica ? p.precioChica : p.precio; }
+function sizeLabel(s) { return s === "c" ? "Chica" : s === "g" ? "Grande" : ""; }
 
-var cart = [];
-try { var saved = JSON.parse(localStorage.getItem("bonzi-cart") || "[]"); if (Array.isArray(saved)) cart = saved.filter(function (l) { return byId[l.id] && l.qty > 0; }); } catch (e) {}
-function persist() { try { localStorage.setItem("bonzi-cart", JSON.stringify(cart)); } catch (e) {} }
+/* ===== Carga de la carta desde productos.json ===== */
+function init(data) {
+  var list = (data && data.productos) || [], cm = {};
+  list.forEach(function (p) {
+    if (p.visible === false) return;
+    byId[p.id] = p;
+    if (!cm[p.cat]) { cm[p.cat] = { name: p.cat, id: "c-" + slug(p.cat), glyph: glyphFor(p.cat), items: [] }; CATS.push(cm[p.cat]); }
+    cm[p.cat].items.push(p); p._cat = cm[p.cat];
+  });
+  try { var saved = JSON.parse(localStorage.getItem("bonzi-cart-v2") || "[]"); if (Array.isArray(saved)) cart = saved.filter(function (l) { return byId[l.id] && l.qty > 0; }); } catch (e) {}
+  if (!CATS.length) { $("#menu").innerHTML = '<p class="fail">La carta está vacía por el momento.</p>'; return; }
+  refresh();
+}
+function fail() {
+  $("#menu").innerHTML = '<div class="fail"><p>No pudimos cargar la carta.</p><button class="primary" type="button" id="retry">Reintentar</button></div>';
+  $("#retry").onclick = function () { location.reload(); };
+}
 
 /* ===== Render del menú ===== */
 function qtyOf(id) { return cart.reduce(function (a, l) { return l.id === id ? a + l.qty : a; }, 0); }
 function renderMenu() {
-  $("#catnav").innerHTML = MENU.map(function (c, i) { return '<a href="#' + c.id + '" data-cat="' + c.id + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + esc(c.name) + "</a>"; }).join("");
-  $("#menu").innerHTML = MENU.map(function (c) {
+  $("#catnav").innerHTML = CATS.map(function (c, i) { return '<a href="#' + c.id + '" data-cat="' + c.id + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + esc(c.name) + "</a>"; }).join("");
+  $("#menu").innerHTML = CATS.map(function (c) {
     return '<section class="cat" id="' + c.id + '"><h2>' + esc(c.name) + "</h2>" +
-      (c.id === "pizzas" ? '<p class="cat-note">Cada pizza se elige al molde o a la piedra.</p>' : "") +
       '<ul class="items">' + c.items.map(function (i) {
         var q = qtyOf(i.id);
-        return '<li><button class="item" type="button" data-id="' + i.id + '">' + (i.img ? '<span class="thumb"><img src="' + i.img + '" alt="" width="64" height="64" loading="lazy" data-glyph="' + c.glyph + '"></span>' : '<span class="glyph" aria-hidden="true">' + GLYPHS[c.glyph] + '</span>') + '<span><h3>' + esc(i.name) + "</h3>" + (i.desc ? "<p>" + esc(i.desc) + "</p>" : "") + '</span><span class="price-col"><span class="price">' + fmt(i.price) + '</span>' + (q ? '<span class="qty-badge">' + q + " en el pedido</span>" : '<span class="plus" aria-hidden="true">+</span>') + "</span></button></li>";
+        var pr = i.precioChica
+          ? '<span class="price">' + fmt(i.precio) + '<small>Grande</small></span><span class="price">' + fmt(i.precioChica) + '<small>Chica</small></span>'
+          : '<span class="price">' + fmt(i.precio) + '</span>';
+        return '<li><button class="item" type="button" data-id="' + esc(i.id) + '">' + (i.foto ? '<span class="thumb"><img src="' + esc(i.foto) + '" alt="" width="64" height="64" loading="lazy" data-glyph="' + c.glyph + '"></span>' : '<span class="glyph" aria-hidden="true">' + GLYPHS[c.glyph] + '</span>') + '<span><h3>' + esc(i.nombre) + "</h3>" + (i.desc ? "<p>" + esc(i.desc) + "</p>" : "") + '</span><span class="price-col">' + pr + (q ? '<span class="qty-badge">' + q + " en el pedido</span>" : '<span class="plus" aria-hidden="true">+</span>') + "</span></button></li>";
       }).join("") + "</ul></section>";
   }).join("");
 }
-function total() { return cart.reduce(function (a, l) { return a + l.qty * byId[l.id].price; }, 0); }
+function total() { return cart.reduce(function (a, l) { return a + l.qty * unitPrice(byId[l.id], l.size); }, 0); }
 function count() { return cart.reduce(function (a, l) { return a + l.qty; }, 0); }
 function refresh() {
   renderMenu(); observe();
@@ -299,28 +314,81 @@ function refresh() {
 }
 
 /* ===== Hoja de producto ===== */
-var cur = null, curQty = 1;
+var cur = null, curQty = 1, curFlav = {};
+function curSize() { if (!cur || !cur.precioChica) return ""; var r = document.querySelector('input[name="size"]:checked'); return r ? r.value : "g"; }
+function flavTotal() { var t = 0; for (var k in curFlav) t += curFlav[k]; return t; }
 function openProduct(id) {
-  cur = byId[id]; curQty = 1;
+  cur = byId[id]; curQty = 1; curFlav = {};
   var hero = $("#p-img");
-  if (cur.img) { hero.src = cur.img; hero.alt = cur.name; hero.hidden = false; } else { hero.hidden = true; hero.removeAttribute("src"); }
-  $("#p-name").textContent = cur.name;
+  if (cur.foto) { hero.src = cur.foto; hero.alt = cur.nombre; hero.hidden = false; } else { hero.hidden = true; hero.removeAttribute("src"); }
+  $("#p-name").textContent = cur.nombre;
   $("#p-desc").textContent = cur.desc; $("#p-desc").hidden = !cur.desc;
+  var hasSize = !!cur.precioChica;
+  $("#p-size").hidden = !hasSize;
+  if (hasSize) {
+    $("#p-size-choices").innerHTML =
+      '<label class="choice"><input type="radio" name="size" value="g" checked> <span>Grande</span><b class="cprice">' + fmt(cur.precio) + '</b></label>' +
+      '<label class="choice"><input type="radio" name="size" value="c"> <span>Chica</span><b class="cprice">' + fmt(cur.precioChica) + "</b></label>";
+  }
   $("#p-masa").hidden = !cur.masa; $("#p-err").hidden = true;
   document.querySelectorAll('input[name="masa"]').forEach(function (r) { r.checked = false; });
+  $("#p-flav").hidden = !cur.sabores; $("#p-stepper").hidden = !!cur.sabores; $("#p-flav-err").hidden = true;
+  if (cur.sabores) renderFlav();
   $("#p-obs").value = ""; $("#p-count").textContent = "0 / 150";
   updAdd(); $("#ov-product").hidden = false;
 }
-function updAdd() { $("#p-qty").textContent = curQty; $("#p-add").textContent = "Agregar " + fmt(cur.price * curQty); }
+function renderFlav() {
+  var any = cur.sabores.some(function (s) { return s.foto; });
+  $("#p-flav-list").className = "flavs" + (any ? "" : " nophoto");
+  $("#p-flav-list").innerHTML = cur.sabores.map(function (s, ix) {
+    var n = curFlav[s.n] || 0;
+    return '<li class="flav' + (n ? " on" : "") + '">' + (any ? (s.foto ? '<img class="fthumb" src="' + esc(s.foto) + '" alt="" width="44" height="44" loading="lazy">' : '<span class="fthumb"></span>') : "") +
+      '<span class="fname">' + esc(s.n) + '</span><div class="stepper"><button type="button" data-f="' + ix + '" data-d="-1" aria-label="Quitar ' + esc(s.n) + '">−</button><output>' + n + '</output><button type="button" data-f="' + ix + '" data-d="1" aria-label="Agregar ' + esc(s.n) + '">+</button></div></li>';
+  }).join("");
+  var t = flavTotal();
+  $("#p-flav-title").textContent = cur.docena ? "Elegí los 12 sabores" : "Elegí los sabores";
+  $("#p-flav-count").textContent = cur.docena ? t + " de 12" : (t ? t + " en total" : "");
+  updAdd();
+}
+function addInfo() {
+  var up = unitPrice(cur, curSize());
+  if (cur.sabores) return cur.docena ? { qty: 1, price: up } : { qty: flavTotal(), price: up * flavTotal() };
+  return { qty: curQty, price: up * curQty };
+}
+function updAdd() {
+  $("#p-qty").textContent = curQty;
+  var a = addInfo();
+  $("#p-add").textContent = cur.sabores
+    ? (cur.docena ? "Agregar docena " + fmt(a.price) : (a.qty ? "Agregar " + a.qty + " · " + fmt(a.price) : "Elegí al menos un sabor"))
+    : "Agregar " + fmt(a.price);
+}
+$("#p-size-choices").onchange = updAdd;
 $("#p-minus").onclick = function () { if (curQty > 1) { curQty--; updAdd(); } };
 $("#p-plus").onclick = function () { if (curQty < 99) { curQty++; updAdd(); } };
 $("#p-obs").oninput = function () { $("#p-count").textContent = this.value.length + " / 150"; };
+$("#p-flav-list").onclick = function (e) {
+  var b = e.target.closest("button[data-f]"); if (!b) return;
+  var s = cur.sabores[+b.dataset.f], d = +b.dataset.d, n = (curFlav[s.n] || 0) + d, t = flavTotal();
+  if (n < 0) return;
+  if (d > 0 && t >= (cur.docena ? 12 : 99)) return;
+  if (n === 0) delete curFlav[s.n]; else curFlav[s.n] = n;
+  $("#p-flav-err").hidden = true; renderFlav();
+};
+function showErr(el, msg) { if (msg) el.textContent = msg; el.hidden = false; el.scrollIntoView({ block: "nearest" }); }
 $("#p-add").onclick = function () {
-  var m = document.querySelector('input[name="masa"]:checked');
-  if (cur.masa && !m) { $("#p-err").hidden = false; return; }
+  var m = document.querySelector('input[name="masa"]:checked'), size = curSize();
+  if (cur.masa && !m) { showErr($("#p-err")); return; }
   var masa = cur.masa ? m.value : "", obs = $("#p-obs").value.trim();
-  var found = cart.filter(function (l) { return l.id === cur.id && l.masa === masa && l.obs === obs; })[0];
-  if (found) found.qty += curQty; else cart.push({ id: cur.id, masa: masa, obs: obs, qty: curQty });
+  if (cur.sabores) {
+    var t = flavTotal();
+    if (cur.docena && t !== 12) { showErr($("#p-flav-err"), "Te faltan " + (12 - t) + " sabores para completar la docena."); return; }
+    if (!cur.docena && t < 1) { showErr($("#p-flav-err"), "Elegí al menos un sabor."); return; }
+    var det = cur.sabores.filter(function (s) { return curFlav[s.n]; }).map(function (s) { return curFlav[s.n] + " " + s.n; }).join(", ");
+    cart.push({ id: cur.id, size: size, masa: masa, obs: obs, qty: cur.docena ? 1 : t, det: det, fixed: true });
+  } else {
+    var found = cart.filter(function (l) { return !l.fixed && l.id === cur.id && l.size === size && l.masa === masa && l.obs === obs; })[0];
+    if (found) found.qty += curQty; else cart.push({ id: cur.id, size: size, masa: masa, obs: obs, qty: curQty });
+  }
   closeAll(); refresh();
 };
 $("#menu").onclick = function (e) { var b = e.target.closest(".item"); if (b) openProduct(b.dataset.id); };
@@ -331,9 +399,11 @@ function renderCart() {
   if (!cart.length) { ul.innerHTML = '<li class="empty">Todavía no agregaste nada.</li>'; $("#c-form").hidden = true; return; }
   $("#c-form").hidden = false;
   ul.innerHTML = cart.map(function (l, ix) {
-    var p = byId[l.id], sub = [l.masa, l.obs && "Obs: " + l.obs].filter(Boolean).join(" · ");
-    return '<li class="line"><div class="line-top"><b>' + esc(p.name) + '</b><span class="price">' + fmt(p.price * l.qty) + "</span></div>" + (sub ? '<div class="sub">' + esc(sub) + "</div>" : "") +
-      '<div class="line-bot"><div class="stepper"><button type="button" data-ix="' + ix + '" data-d="-1" aria-label="Quitar uno">−</button><output>' + l.qty + '</output><button type="button" data-ix="' + ix + '" data-d="1" aria-label="Agregar uno">+</button></div><button class="link" type="button" data-ix="' + ix + '" data-d="del">Quitar</button></div></li>';
+    var p = byId[l.id], title = (l.fixed && !p.docena ? l.qty + " × " : "") + p.nombre;
+    var sub = [sizeLabel(l.size), l.masa, l.det, l.obs && "Obs: " + l.obs].filter(Boolean).join(" · ");
+    var ctl = l.fixed ? "<span></span>" : '<div class="stepper"><button type="button" data-ix="' + ix + '" data-d="-1" aria-label="Quitar uno">−</button><output>' + l.qty + '</output><button type="button" data-ix="' + ix + '" data-d="1" aria-label="Agregar uno">+</button></div>';
+    return '<li class="line"><div class="line-top"><b>' + esc(title) + '</b><span class="price">' + fmt(unitPrice(p, l.size) * l.qty) + "</span></div>" + (sub ? '<div class="sub">' + esc(sub) + "</div>" : "") +
+      '<div class="line-bot">' + ctl + '<button class="link" type="button" data-ix="' + ix + '" data-d="del">Quitar</button></div></li>';
   }).join("");
   updTotal();
 }
@@ -370,8 +440,9 @@ $("#send").onclick = function () {
   if (envio) lines.push("*Dirección:* " + addr, "*Envío:* Sin cargo", "*Propina:* " + (tip() ? fmt(tip()) : "Sin propina"));
   lines.push("*Pago:* " + $("#f-pay").value, "", "*Pedido:*");
   cart.forEach(function (l) {
-    var p = byId[l.id];
-    lines.push("• " + l.qty + " x " + p.name + (l.masa ? " (" + l.masa + ")" : "") + " - " + fmt(p.price * l.qty));
+    var p = byId[l.id], tag = [sizeLabel(l.size), l.masa].filter(Boolean).join(", ");
+    lines.push("• " + l.qty + " x " + p.nombre + (tag ? " (" + tag + ")" : "") + " - " + fmt(unitPrice(p, l.size) * l.qty));
+    if (l.det) lines.push("   Sabores: " + l.det);
     if (l.obs) lines.push("   Obs: " + l.obs);
   });
   lines.push("", "*Total: " + fmt(total() + tip()) + "*");
@@ -422,7 +493,7 @@ function estado() {
   } catch (e) {}
 }
 estado();
-refresh();
+fetch("productos.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(fail);
 </script>
 
 </body>
