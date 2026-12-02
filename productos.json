@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-29",
+  "actualizado": "2026-12-01",
   "productos": [
     {
       "id": "p001",
@@ -254,7 +254,7 @@
       "desc": "Muzzarella, pickles, matambre, mayonesa, morrón y aceitunas negras",
       "precio": 38000,
       "precioChica": 31000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -348,7 +348,7 @@
       "desc": "Ricota, panceta, choclo, verdeo y muzzarella",
       "precio": 38000,
       "precioChica": 31000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -358,7 +358,7 @@
       "desc": "Salsa de tomate, jamón crudo, espárragos, anchoas, cebolla, huevos duros, muzzarella y aceitunas negras",
       "precio": 51000,
       "precioChica": 42000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -379,7 +379,7 @@
       "desc": "Muzzarella, pechuga de pollo, ají, vinagre, mayonesa, morrón y aceitunas negras",
       "precio": 38000,
       "precioChica": 31000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -463,7 +463,7 @@
       "desc": "Salsa de tomate, muzzarella, salsa blanca, espárragos, queso rallado, morrón y aceitunas negras",
       "precio": 38000,
       "precioChica": 31000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -513,7 +513,7 @@
       "desc": "Salsa de tomate, muzzarella, berenjenas y aceitunas negras",
       "precio": 38000,
       "precioChica": 31000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -533,7 +533,7 @@
       "desc": "Salsa de tomate, jamón crudo, muzzarella, hongos secos a la crema y aceitunas negras",
       "precio": 44000,
       "precioChica": 33000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -636,7 +636,7 @@
       "desc": "Jamón, ricota y queso cremoso; cubierta de rodajas de tomate y queso rallado",
       "precio": 42000,
       "precioChica": 33000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -646,7 +646,7 @@
       "desc": "Cebolla salteada en manteca, salchichón, huevos duros, verdeo y ricota; cubierta de tomate y cebolla",
       "precio": 42000,
       "precioChica": 33000,
-      "visible": true,
+      "visible": false,
       "masa": true
     },
     {
@@ -860,7 +860,7 @@
       "cat": "Canastitas",
       "nombre": "Canastitas – la docena",
       "desc": "12 canastitas a elección",
-      "precio": 59000,
+      "precio": 60000,
       "visible": true,
       "sabores": [
         {
