@@ -165,9 +165,31 @@ nav.cats a { display: inline-flex; align-items: center; min-height: 40px; }
 .flav .stepper button { width: 40px; height: 40px; }
 .loading, .fail { text-align: center; color: var(--ink-soft); padding: 48px 0; }
 .fail .primary { flex: none; margin-top: 12px; padding-inline: 22px; }
+
+/* ===== Promo inauguración: cartel + reloj ===== */
+.promo { background: var(--accent); color: var(--on-accent); text-align: center; padding: 10px max(12px, env(safe-area-inset-left, 0px)) 12px; }
+.promo-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(16px, 4.6vw, 20px); line-height: 1.25; text-wrap: balance; }
+.promo-title b { background: var(--on-accent); color: var(--accent); padding: 1px 9px; border-radius: 8px; margin-right: 4px; white-space: nowrap; }
+.promo-sub { margin: 4px 0 0; font-size: 13px; opacity: .95; }
+.promo-clock { display: inline-flex; gap: 6px; margin-top: 8px; }
+.promo-box { background: var(--navy); border-radius: 10px; min-width: 56px; padding: 5px 8px 4px; }
+.promo-box b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.promo-box small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .6px; opacity: .9; }
+.disc { color: var(--ok); font-weight: 600; }
 </style>
 </head>
 <body>
+
+<div class="promo" id="promo" hidden>
+  <p class="promo-title"><b>10% OFF</b> en todas tus compras durante 100 horas</p>
+  <p class="promo-sub" id="promo-sub"></p>
+  <div class="promo-clock" aria-hidden="true">
+    <div class="promo-box"><b id="promo-d">00</b><small>días</small></div>
+    <div class="promo-box"><b id="promo-h">00</b><small>horas</small></div>
+    <div class="promo-box"><b id="promo-m">00</b><small>min</small></div>
+    <div class="promo-box"><b id="promo-s">00</b><small>seg</small></div>
+  </div>
+</div>
 
 <header class="top">
   <div class="wrap">
@@ -309,7 +331,7 @@ function refresh() {
   renderMenu(); observe();
   var n = count();
   $("#cartbar").hidden = n === 0;
-  $("#cn").textContent = n; $("#ct").textContent = fmt(total());
+  $("#cn").textContent = n; $("#ct").textContent = fmt(neto());
   persist();
 }
 
@@ -410,10 +432,14 @@ function renderCart() {
 function isEnvio() { return document.querySelector('input[name="ent"]:checked').value === "Envío a domicilio"; }
 function tip() { return isEnvio() ? (parseInt(($("#f-tip").value || "").replace(/\D/g, ""), 10) || 0) : 0; }
 function updTotal() {
-  $("#c-total").textContent = fmt(total() + tip());
-  $("#c-break").textContent = isEnvio()
-    ? "Productos " + fmt(total()) + " + propina " + fmt(tip()) + " · envío sin cargo"
-    : "";
+  var d = descuento(), env = isEnvio(), bits = [];
+  $("#c-total").textContent = fmt(neto() + tip());
+  if (d || env) {
+    bits.push("Productos " + fmt(total()));
+    if (d) bits.push("promo inauguración 10% −" + fmt(d));
+    if (env) bits.push("propina " + fmt(tip()) + " · envío sin cargo");
+  }
+  $("#c-break").textContent = bits.join(" · ");
 }
 $("#f-tip").oninput = updTotal;
 $("#c-lines").onclick = function (e) {
@@ -445,7 +471,8 @@ $("#send").onclick = function () {
     if (l.det) lines.push("   Sabores: " + l.det);
     if (l.obs) lines.push("   Obs: " + l.obs);
   });
-  lines.push("", "*Total: " + fmt(total() + tip()) + "*");
+  if (descuento()) lines.push("", "*Subtotal:* " + fmt(total()), "*Descuento inauguración (10%):* -" + fmt(descuento()));
+  lines.push("", "*Total: " + fmt(neto() + tip()) + "*");
   var note = $("#f-note").value.trim(); if (note) lines.push("", "*Comentarios:* " + note);
   var url = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(lines.join("\n"));
   var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
@@ -493,6 +520,29 @@ function estado() {
   } catch (e) {}
 }
 estado();
+
+/* ===== Promo inauguración: 10% OFF durante 100 horas =====
+   Para cambiar el momento de arranque, editar "inicio" (hora de Argentina, -03:00). */
+var PROMO = { inicio: new Date("2026-12-10T00:00:00-03:00").getTime(), horas: 100, pct: 10 };
+PROMO.fin = PROMO.inicio + PROMO.horas * 3600000;
+var promoOn = false, promoTimer;
+function descuento() { return promoOn ? Math.round(total() * PROMO.pct / 100) : 0; }
+function neto() { return total() - descuento(); }
+function promoTick() {
+  var now = Date.now(), box = $("#promo"), on = now >= PROMO.inicio && now < PROMO.fin, ms = 0;
+  if (now < PROMO.inicio) { ms = PROMO.inicio - now; $("#promo-sub").textContent = "¡Inauguramos nuestro catálogo online! La promo arranca en:"; }
+  else if (on) { ms = PROMO.fin - now; $("#promo-sub").textContent = "¡Aprovechá! El descuento se aplica solo en tu pedido. Termina en:"; }
+  box.hidden = now >= PROMO.fin;
+  var t = Math.floor(ms / 1000), z = function (n) { return n < 10 ? "0" + n : "" + n; };
+  $("#promo-d").textContent = z(Math.floor(t / 86400));
+  $("#promo-h").textContent = z(Math.floor((t % 86400) / 3600));
+  $("#promo-m").textContent = z(Math.floor((t % 3600) / 60));
+  $("#promo-s").textContent = z(t % 60);
+  if (on !== promoOn) { promoOn = on; if (CATS.length) { refresh(); updTotal(); } }
+  if (now >= PROMO.fin) clearInterval(promoTimer);
+}
+promoTick(); promoTimer = setInterval(promoTick, 1000);
+
 fetch("productos.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(fail);
 </script>
 
