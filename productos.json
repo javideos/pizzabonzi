@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01",
+  "actualizado": "2026-12-10",
   "productos": [
     {
       "id": "p001",
@@ -587,6 +587,17 @@
       "precioChica": 41000,
       "visible": true,
       "foto": "img/pizza-primavera.jpg",
+      "masa": true
+    },
+    {
+      "id": "p093",
+      "cat": "Pizzas especiales",
+      "nombre": "Pepperonni",
+      "desc": "Salsa de tomate, muzzarella, rodajas de pepperoni, orégano, aceituna, oliva",
+      "precio": 38000,
+      "visible": true,
+      "foto": "img/pepperonni.jpg",
+      "precioChica": 31000,
       "masa": true
     },
     {
