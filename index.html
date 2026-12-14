@@ -290,6 +290,8 @@ function init(data) {
     if (!cm[p.cat]) { cm[p.cat] = { name: p.cat, id: "c-" + slug(p.cat), glyph: glyphFor(p.cat), items: [] }; CATS.push(cm[p.cat]); }
     cm[p.cat].items.push(p); p._cat = cm[p.cat];
   });
+  /* Dentro de cada categoría, los productos sin foto van al final (se mantiene el orden original en cada grupo) */
+  CATS.forEach(function (c) { c.items = c.items.filter(function (p) { return p.foto; }).concat(c.items.filter(function (p) { return !p.foto; })); });
   try { var saved = JSON.parse(localStorage.getItem("bonzi-cart-v2") || "[]"); if (Array.isArray(saved)) cart = saved.filter(function (l) { return byId[l.id] && l.qty > 0; }); } catch (e) {}
   if (!CATS.length) { $("#menu").innerHTML = '<p class="fail">La carta está vacía por el momento.</p>'; return; }
   refresh();
