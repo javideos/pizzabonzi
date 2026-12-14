@@ -57,7 +57,15 @@ header.top .wrap { padding-block: 20px 18px; }
 .badge.closed::before { background: transparent; border: 2px solid #ffffff; }
 
 nav.cats { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
-nav.cats .wrap { display: flex; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
+nav.cats .navrow, nav.cats .searchrow { display: flex; align-items: center; gap: 8px; padding-block: 10px; }
+nav.cats #catnav { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+nav.cats #catnav::-webkit-scrollbar { display: none; }
+nav.cats .sbtn { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--navy); cursor: pointer; padding: 0; }
+nav.cats .sbtn svg { width: 20px; height: 20px; }
+nav.cats .searchrow input { flex: 1; min-width: 0; height: 40px; border: 1px solid var(--navy); border-radius: 999px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); }
+nav.cats .searchrow input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+nav.cats .sclose { flex: none; height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--navy); color: var(--on-navy); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+.nores { margin: 32px 0; text-align: center; color: var(--ink-soft); }
 nav.cats a { flex: none; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
 nav.cats a[aria-current="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
 
@@ -165,31 +173,9 @@ nav.cats a { display: inline-flex; align-items: center; min-height: 40px; }
 .flav .stepper button { width: 40px; height: 40px; }
 .loading, .fail { text-align: center; color: var(--ink-soft); padding: 48px 0; }
 .fail .primary { flex: none; margin-top: 12px; padding-inline: 22px; }
-
-/* ===== Promo inauguración: cartel + reloj ===== */
-.promo { background: var(--accent); color: var(--on-accent); text-align: center; padding: 10px max(12px, env(safe-area-inset-left, 0px)) 12px; }
-.promo-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(16px, 4.6vw, 20px); line-height: 1.25; text-wrap: balance; }
-.promo-title b { background: var(--on-accent); color: var(--accent); padding: 1px 9px; border-radius: 8px; margin-right: 4px; white-space: nowrap; }
-.promo-sub { margin: 4px 0 0; font-size: 13px; opacity: .95; }
-.promo-clock { display: inline-flex; gap: 6px; margin-top: 8px; }
-.promo-box { background: var(--navy); border-radius: 10px; min-width: 56px; padding: 5px 8px 4px; }
-.promo-box b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.promo-box small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .6px; opacity: .9; }
-.disc { color: var(--ok); font-weight: 600; }
 </style>
 </head>
 <body>
-
-<div class="promo" id="promo" hidden>
-  <p class="promo-title"><b>10% OFF</b> en todas tus compras durante 100 horas</p>
-  <p class="promo-sub" id="promo-sub"></p>
-  <div class="promo-clock" aria-hidden="true">
-    <div class="promo-box"><b id="promo-d">00</b><small>días</small></div>
-    <div class="promo-box"><b id="promo-h">00</b><small>horas</small></div>
-    <div class="promo-box"><b id="promo-m">00</b><small>min</small></div>
-    <div class="promo-box"><b id="promo-s">00</b><small>seg</small></div>
-  </div>
-</div>
 
 <header class="top">
   <div class="wrap">
@@ -205,7 +191,10 @@ nav.cats a { display: inline-flex; align-items: center; min-height: 40px; }
     <p class="tag">Elegí lo que querés, armá tu pedido y envialo por WhatsApp.<br>Envío sin cargo · propina mínima sugerida $1.000</p>
   </div>
 </header>
-<nav class="cats" aria-label="Categorías"><div class="wrap" id="catnav"></div></nav>
+<nav class="cats" aria-label="Categorías">
+  <div class="wrap navrow" id="navrow"><button class="sbtn" type="button" id="sbtn" aria-label="Buscar producto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div id="catnav"></div></div>
+  <div class="wrap searchrow" id="searchrow" hidden><input id="q" type="search" placeholder="Buscar producto…" autocomplete="off" enterkeyhint="search" aria-label="Buscar producto"><button class="sclose" type="button" id="sclose">Cerrar</button></div>
+</nav>
 <main><div class="wrap" id="menu"><p class="loading">Cargando la carta…</p></div></main>
 
 <div class="cartbar" id="cartbar" hidden>
@@ -328,10 +317,10 @@ function renderMenu() {
 function total() { return cart.reduce(function (a, l) { return a + l.qty * unitPrice(byId[l.id], l.size); }, 0); }
 function count() { return cart.reduce(function (a, l) { return a + l.qty; }, 0); }
 function refresh() {
-  renderMenu(); observe();
+  renderMenu(); applyFilter(); observe();
   var n = count();
   $("#cartbar").hidden = n === 0;
-  $("#cn").textContent = n; $("#ct").textContent = fmt(neto());
+  $("#cn").textContent = n; $("#ct").textContent = fmt(total());
   persist();
 }
 
@@ -432,14 +421,10 @@ function renderCart() {
 function isEnvio() { return document.querySelector('input[name="ent"]:checked').value === "Envío a domicilio"; }
 function tip() { return isEnvio() ? (parseInt(($("#f-tip").value || "").replace(/\D/g, ""), 10) || 0) : 0; }
 function updTotal() {
-  var d = descuento(), env = isEnvio(), bits = [];
-  $("#c-total").textContent = fmt(neto() + tip());
-  if (d || env) {
-    bits.push("Productos " + fmt(total()));
-    if (d) bits.push("promo inauguración 10% −" + fmt(d));
-    if (env) bits.push("propina " + fmt(tip()) + " · envío sin cargo");
-  }
-  $("#c-break").textContent = bits.join(" · ");
+  $("#c-total").textContent = fmt(total() + tip());
+  $("#c-break").textContent = isEnvio()
+    ? "Productos " + fmt(total()) + " + propina " + fmt(tip()) + " · envío sin cargo"
+    : "";
 }
 $("#f-tip").oninput = updTotal;
 $("#c-lines").onclick = function (e) {
@@ -471,8 +456,7 @@ $("#send").onclick = function () {
     if (l.det) lines.push("   Sabores: " + l.det);
     if (l.obs) lines.push("   Obs: " + l.obs);
   });
-  if (descuento()) lines.push("", "*Subtotal:* " + fmt(total()), "*Descuento inauguración (10%):* -" + fmt(descuento()));
-  lines.push("", "*Total: " + fmt(neto() + tip()) + "*");
+  lines.push("", "*Total: " + fmt(total() + tip()) + "*");
   var note = $("#f-note").value.trim(); if (note) lines.push("", "*Comentarios:* " + note);
   var url = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(lines.join("\n"));
   var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
@@ -486,6 +470,29 @@ $("#catnav").onclick = function (e) {
   var a = e.target.closest("a"); if (!a) return; e.preventDefault();
   var s = document.getElementById(a.dataset.cat); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" });
 };
+/* ===== Búsqueda ===== */
+function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function applyFilter() {
+  var q = norm($("#q").value).trim(), words = q ? q.split(/\s+/) : [], any = false;
+  document.querySelectorAll("section.cat").forEach(function (sec) {
+    var n = 0;
+    sec.querySelectorAll("li").forEach(function (li) {
+      var p = byId[li.querySelector(".item").dataset.id], hay = norm(p.nombre + " " + (p.desc || "") + " " + p.cat);
+      var ok = words.every(function (w) { return hay.indexOf(w) > -1; });
+      li.hidden = !ok; if (ok) n++;
+    });
+    sec.hidden = !n; if (n) any = true;
+  });
+  var m = document.getElementById("nores");
+  if (!any && words.length) { if (!m) { m = document.createElement("p"); m.id = "nores"; m.className = "nores"; $("#menu").appendChild(m); } m.textContent = "No encontramos productos para “" + $("#q").value.trim() + "”."; }
+  else if (m) m.remove();
+}
+function openSearch() { $("#navrow").hidden = true; $("#searchrow").hidden = false; $("#q").focus(); }
+function closeSearch() { $("#q").value = ""; applyFilter(); $("#searchrow").hidden = true; $("#navrow").hidden = false; }
+$("#sbtn").onclick = openSearch;
+$("#sclose").onclick = closeSearch;
+$("#q").addEventListener("input", applyFilter);
+$("#q").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); this.blur(); } });
 var io;
 function observe() {
   if (io) io.disconnect();
@@ -520,29 +527,6 @@ function estado() {
   } catch (e) {}
 }
 estado();
-
-/* ===== Promo inauguración: 10% OFF durante 100 horas =====
-   Para cambiar el momento de arranque, editar "inicio" (hora de Argentina, -03:00). */
-var PROMO = { inicio: new Date("2026-12-10T00:00:00-03:00").getTime(), horas: 100, pct: 10 };
-PROMO.fin = PROMO.inicio + PROMO.horas * 3600000;
-var promoOn = false, promoTimer;
-function descuento() { return promoOn ? Math.round(total() * PROMO.pct / 100) : 0; }
-function neto() { return total() - descuento(); }
-function promoTick() {
-  var now = Date.now(), box = $("#promo"), on = now >= PROMO.inicio && now < PROMO.fin, ms = 0;
-  if (now < PROMO.inicio) { ms = PROMO.inicio - now; $("#promo-sub").textContent = "¡Inauguramos nuestro catálogo online! La promo arranca en:"; }
-  else if (on) { ms = PROMO.fin - now; $("#promo-sub").textContent = "¡Aprovechá! El descuento se aplica solo en tu pedido. Termina en:"; }
-  box.hidden = now >= PROMO.fin;
-  var t = Math.floor(ms / 1000), z = function (n) { return n < 10 ? "0" + n : "" + n; };
-  $("#promo-d").textContent = z(Math.floor(t / 86400));
-  $("#promo-h").textContent = z(Math.floor((t % 86400) / 3600));
-  $("#promo-m").textContent = z(Math.floor((t % 3600) / 60));
-  $("#promo-s").textContent = z(t % 60);
-  if (on !== promoOn) { promoOn = on; if (CATS.length) { refresh(); updTotal(); } }
-  if (now >= PROMO.fin) clearInterval(promoTimer);
-}
-promoTick(); promoTimer = setInterval(promoTick, 1000);
-
 fetch("productos.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(fail);
 </script>
 
