@@ -426,11 +426,20 @@ function renderCart() {
 }
 function isEnvio() { return document.querySelector('input[name="ent"]:checked').value === "Envío a domicilio"; }
 function tip() { return isEnvio() ? (parseInt(($("#f-tip").value || "").replace(/\D/g, ""), 10) || 0) : 0; }
+/* Descuento del 10% pagando en efectivo: se aplica a los productos (no a la propina) */
+var DTO_EFECTIVO = 0.10;
+function efectivo() { return $("#f-pay").value.indexOf("Efectivo") === 0; }
+function dto() { return efectivo() ? Math.round(total() * DTO_EFECTIVO) : 0; }
+function grand() { return total() - dto() + tip(); }
 function updTotal() {
-  $("#c-total").textContent = fmt(total() + tip());
-  $("#c-break").textContent = isEnvio()
-    ? "Productos " + fmt(total()) + " + propina " + fmt(tip()) + " · envío sin cargo"
-    : "";
+  $("#c-total").textContent = fmt(grand());
+  var d = dto(), parts = [];
+  if (d || isEnvio()) {
+    parts.push("Productos " + fmt(total()));
+    if (d) parts.push("− efectivo 10% " + fmt(d));
+    if (isEnvio()) parts.push("+ propina " + fmt(tip()));
+  }
+  $("#c-break").textContent = parts.join(" ") + (isEnvio() ? " · envío sin cargo" : "");
 }
 $("#f-tip").oninput = updTotal;
 $("#c-lines").onclick = function (e) {
@@ -443,6 +452,7 @@ $("#c-lines").onclick = function (e) {
 $("#opencart").onclick = function () { renderCart(); $("#ov-cart").hidden = false; };
 var PAGO_TXT = { "Efectivo": "Efectivo 10%" }, PAGO_MSG = { "Efectivo": "Efectivo (10% de descuento)" };
 $("#f-pay").innerHTML = CONFIG.pagos.map(function (p) { return '<option value="' + esc(PAGO_MSG[p] || p) + '">' + esc(PAGO_TXT[p] || p) + "</option>"; }).join("");
+$("#f-pay").onchange = updTotal;
 document.querySelectorAll('input[name="ent"]').forEach(function (r) {
   r.onchange = function () { $("#f-addr-wrap").hidden = !isEnvio(); $("#f-tip-wrap").hidden = !isEnvio(); updTotal(); };
 });
@@ -463,7 +473,9 @@ $("#send").onclick = function () {
     if (l.det) lines.push("   Sabores: " + l.det);
     if (l.obs) lines.push("   Obs: " + l.obs);
   });
-  lines.push("", "*Total: " + fmt(total() + tip()) + "*");
+  var d = dto();
+  if (d) lines.push("", "Subtotal productos: " + fmt(total()), "Descuento efectivo 10%: -" + fmt(d));
+  lines.push("", "*Total: " + fmt(grand()) + "*");
   var note = $("#f-note").value.trim(); if (note) lines.push("", "*Comentarios:* " + note);
   var url = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(lines.join("\n"));
   var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
